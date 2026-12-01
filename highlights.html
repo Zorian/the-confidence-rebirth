@@ -111,6 +111,8 @@
   .snav button{flex:0 0 auto;background:#fff;color:#1C1A17;border:0;border-radius:999px;padding:10px 18px;font:600 14px "DM Sans",sans-serif;cursor:pointer}
   .snav button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
   .snav span{color:#fff;font-size:12px;opacity:.85}
+  .memb{flex-shrink:0;align-self:flex-start;width:120px;height:120px;object-fit:contain;margin-bottom:16px}
+  .mall img{width:54px;height:54px;object-fit:contain}
   .sticker{align-self:flex-start;margin-top:18px;background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;
     box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;gap:6px;align-items:center;color:#3B5BDB}
   .nav{position:absolute;top:0;bottom:0;width:35%;z-index:2}
@@ -238,10 +240,10 @@ const H = [
     {h:"Your story <mark>could be next.</mark>", p:"Start with the free quiz and find your way in.", link:"TAKE THE QUIZ", tip:"Link sticker to the quiz page."}
   ]},
   {word:"find yours", sm:true, label:"Methods", changed:true, frames:[
-    {all:true, h:"5 methods. <mark>Which one is you?</mark>", p:"Each one takes you through Dani's 5 pillars.", tip:"Title card, then one frame per method."},
+    {all:true, h:"Confidence isn't <mark>one size fits all.</mark>", p:"So I built 5 methods, one for each area women struggle with. Find yours.", tip:"Title card with all 5 emblems."},
     {m:"headtoe", h:"The Head to Toe <mark>Method</mark>", p:"For you if you pick yourself apart in the mirror and don't feel at home in your own skin.", tip:"One frame per method. \"For you if...\" format."},
-    {m:"beyond", h:"The Beyond the Mirror <mark>Method</mark>", p:"For you if you've done the body work, but self doubt still follows you into the job, the relationship, the life you want.", tip:""},
     {m:"gogetter", h:"The Go Getter <mark>Method</mark>", p:"For you if imposter syndrome keeps you quiet at work, or you haven't found your purpose yet.", tip:""},
+    {m:"beyond", h:"The Beyond the Mirror <mark>Method</mark>", p:"For you if you've done the body work, but self doubt still follows you into the job, the relationship, the life you want.", tip:""},
     {m:"boundary", h:"The Boundary Boss <mark>Method</mark>", p:"For you if you say yes when you mean no, and put everyone before yourself.", tip:""},
     {m:"comeback", h:"The Comeback <mark>Method</mark>", p:"For you if a breakup, a loss or a hard season took your spark, and you're ready to rebuild.", tip:""},
     {h:"Not sure which? <mark>Take the quiz.</mark>", p:"", link:"Find my method", tip:"Send the undecided back to the quiz."}
@@ -339,8 +341,8 @@ function render(){
     const v=frame.querySelector('video'); v.play().catch(()=>{v.muted=true;v.play();}); v.onended=next; clearTimeout(timer); return; }
   let html=`<span class="tag">${h.label} · ${idx+1}/${h.frames.length}</span>`;
   frame.style.setProperty('--mk', f.m?MI[f.m].c:'var(--hi)');
-  if(f.m) html+=`<div class="mdoodle" style="background:${MI[f.m].c}">${mIcon(f.m,64)}</div>`;
-  if(f.all) html+=`<div class="mall">${Object.keys(MI).map(k=>`<span style="background:${MI[k].c}">${mIcon(k,34)}</span>`).join('')}</div>`;
+  if(f.m) html+=`<img class="memb" src="img/methods/${f.m}.webp" alt="">`;
+  if(f.all) html+=`<div class="mall">${["headtoe","gogetter","beyond","boundary","comeback"].map(k=>`<img src="img/methods/${k}-sm.webp" alt="">`).join('')}</div>`;
   if(f.h) html+=`<h2>${f.h}</h2>`;
   if(f.list) html+=`<ul>${f.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   if(f.p) html+=`<p>${f.p}</p>`;
