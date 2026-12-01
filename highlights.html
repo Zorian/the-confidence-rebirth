@@ -24,7 +24,6 @@
   .phone{min-width:0}
   .notes{max-width:330px;padding-top:40px}
   .notes h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1.05;margin-bottom:14px}
-  .notes h1 mark{background:linear-gradient(transparent 30%,var(--hi) 30%,var(--hi) 85%,transparent 85%);color:inherit;padding:0 4px}
   .notes p{color:var(--muted);line-height:1.55;font-size:15px;margin-bottom:12px}
   .notes ol{padding-left:20px;line-height:1.9;font-size:15px}
   .notes ol b{font-weight:700}
@@ -96,8 +95,10 @@
   .frame::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:1.5px;background:var(--margin)}
   .frame .tag{font-family:"Gochi Hand";font-size:16px;color:var(--muted);position:absolute;top:16px;left:52px}
   .frame h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:38px;line-height:1.08;margin-bottom:16px}
-  .frame h2 mark{background:linear-gradient(transparent 35%,var(--mk,var(--hi)) 35%,var(--mk,var(--hi)) 88%,transparent 88%);color:inherit;padding:0 3px;
-    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+  /* real highlighter (img/hl-1.webp): rough ends kept, middle stretches, one stroke per line */
+  .notes h1 mark,.frame mark{color:inherit;background:none;padding:0 .02em;margin:0 -.22em;border:solid transparent;border-width:0 .4em;
+    border-image:url(img/hl-1.webp) 0 90 fill / 0 .4em stretch;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .frame.tint mark{border-image:none;background:var(--mk);-webkit-mask-box-image:url(img/hl-1.webp) 0 90 / 0 .4em stretch;mask-border:url(img/hl-1.webp) 0 90 / 0 .4em stretch}
   .frame p{font-family:"Gochi Hand";font-size:22px;line-height:1.35;color:#2E2A24}
   .frame ul{list-style:none;font-family:"Gochi Hand";font-size:21px;line-height:1.5}
   .frame ul li::before{content:"☐  "}
@@ -351,6 +352,7 @@ function render(){
   if(f.link) html+=`<div class="sticker">🔗 ${f.link}</div>`;
   if(f.tip) html+=`<div class="tip">Filming note: ${f.tip}</div>`;
   frame.insertAdjacentHTML('beforeend',html);
+  frame.classList.toggle('tint',!!f.m);
   clearTimeout(timer); timer=setTimeout(next,5000);
 }
 function next(){ const h=H[cur]; if(idx<h.frames.length-1){idx++;render();} else if(cur<H.length-1){cur++;idx=0;render();} else close(); }
