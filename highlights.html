@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Confidence Rebirth · Highlights order</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gochi+Hand&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gochi+Hand&family=Kalam:wght@700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#FBF8F1;
@@ -262,7 +262,7 @@ const row = document.getElementById('row');
 H.forEach((h,i)=>{
   const b = document.createElement('button');
   b.className = 'hl';
-  b.innerHTML = `<div class="circle"><div class="in"><div class="band${h.sm?' sm':''}">${h.word}</div></div></div><span class="lbl">${h.label}</span>`;
+  b.innerHTML = `<div class="circle"><div class="in"><div class="band${h.sm?' sm':''}"${h.word==='quiz'?' style="font-family:Kalam,cursive;font-weight:700;font-size:15px"':''}>${h.word}</div></div></div><span class="lbl">${h.label}</span>`;
   b.onclick = ()=>open(i);
   row.appendChild(b);
 });
