@@ -104,6 +104,9 @@
   .mdoodle{flex-shrink:0;align-self:flex-start;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px}
   .mall{flex-shrink:0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
   .mall span{flex-shrink:0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center}
+  .frame.vid{padding:0;background:#000}.frame.vid::before{display:none}
+  .fvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vtip{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(251,248,241,.92);border-radius:8px;padding:8px 10px;border:0;z-index:1}
   .sticker{align-self:flex-start;margin-top:18px;background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;
     box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;gap:6px;align-items:center;color:#3B5BDB}
   .nav{position:absolute;top:0;bottom:0;width:35%;z-index:2}
@@ -212,7 +215,7 @@ const MI={
 const mIcon=(k,sz)=>`<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" fill="none" stroke="${MI[k].ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MI[k].svg}</svg>`;
 const H = [
   {word:"hi!", label:"Start Here", frames:[
-    {h:"Hi, I'm <mark>Dani.</mark>", p:"Confidence coach, podcast host, and the woman who had to come back to herself first.", tip:"Dani to camera, 10 sec. Warm, no script feel."},
+    {video:"highlights/video/start-here-1.mp4", dur:21, tip:"Clip from the VSL, 0:11 to 0:32. Hi, I'm Dani, your confidence coach… ends on \"my own personal life.\""},
     {h:"This is <mark>The Confidence Rebirth.</mark>", p:"You don't need to become someone new. You need to come back to you.", tip:"Journal photo or the notebook cover."},
     {h:"Where to <mark>start</mark>", list:["Take the free quiz","Join the free live workshop","Apply for coaching"], tip:"Simple 3 step path. Same order as the highlights."},
     {h:"Start with the <mark>quiz.</mark>", p:"2 minutes. Find your Confidence Type.", link:"theconfidencerebirth.com", tip:"Link sticker on the last frame, always."}
@@ -324,8 +327,11 @@ function render(){
   const h=H[cur], f=h.frames[idx];
   document.getElementById('sTitle').textContent=h.label;
   bars.innerHTML=h.frames.map((_,j)=>`<i class="${j<idx?'done':''}"><b></b></i>`).join('');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ const n=bars.children[idx]; if(n) n.classList.add('now'); }));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ const n=bars.children[idx]; if(n){ n.querySelector('b').style.transitionDuration=(f.dur||5)+'s'; n.classList.add('now'); } }));
   frame.querySelectorAll(':scope > :not(.nav)').forEach(e=>e.remove());
+  frame.classList.toggle('vid',!!f.video);
+  if(f.video){ frame.insertAdjacentHTML('beforeend',`<video class="fvid" src="${f.video}" playsinline autoplay></video>${f.tip?`<div class="tip vtip">Filming note: ${f.tip}</div>`:''}`);
+    const v=frame.querySelector('video'); v.play().catch(()=>{v.muted=true;v.play();}); v.onended=next; clearTimeout(timer); return; }
   let html=`<span class="tag">${h.label} · ${idx+1}/${h.frames.length}</span>`;
   frame.style.setProperty('--mk', f.m?MI[f.m].c:'var(--hi)');
   if(f.m) html+=`<div class="mdoodle" style="background:${MI[f.m].c}">${mIcon(f.m,64)}</div>`;
