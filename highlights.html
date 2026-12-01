@@ -113,6 +113,7 @@
   .snav span{color:#fff;font-size:12px;opacity:.85}
   .memb{flex-shrink:0;align-self:flex-start;width:120px;height:120px;object-fit:contain;margin-bottom:16px}
   .mall img{width:54px;height:54px;object-fit:contain}
+  .frame .wk{display:block;font:600 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7A7468;margin:14px 0 4px}
   .sticker{align-self:flex-start;margin-top:18px;background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;
     box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;gap:6px;align-items:center;color:#3B5BDB}
   .nav{position:absolute;top:0;bottom:0;width:35%;z-index:2}
@@ -241,11 +242,11 @@ const H = [
   ]},
   {word:"find yours", sm:true, label:"Methods", changed:true, frames:[
     {all:true, h:"Confidence isn't <mark>one size fits all.</mark>", p:"So I built 5 methods, one for each area women struggle with. Find yours.", tip:"Title card with all 5 emblems."},
-    {m:"headtoe", h:"The Head to Toe <mark>Method</mark>", p:"For you if you pick yourself apart in the mirror and don't feel at home in your own skin.", tip:"One frame per method. \"For you if...\" format."},
-    {m:"gogetter", h:"The Go Getter <mark>Method</mark>", p:"For you if imposter syndrome keeps you quiet at work, or you haven't found your purpose yet.", tip:""},
-    {m:"beyond", h:"The Beyond the Mirror <mark>Method</mark>", p:"For you if you've done the body work, but self doubt still follows you into the job, the relationship, the life you want.", tip:""},
-    {m:"boundary", h:"The Boundary Boss <mark>Method</mark>", p:"For you if you say yes when you mean no, and put everyone before yourself.", tip:""},
-    {m:"comeback", h:"The Comeback <mark>Method</mark>", p:"For you if a breakup, a loss or a hard season took your spark, and you're ready to rebuild.", tip:""},
+    {m:"headtoe", h:"The Head to Toe <mark>Method</mark>", who:"Women who catch their reflection and look away, compare themselves to every woman in the room, and say \"I'll feel good when\u2026\"", what:"Feel good in your body as it is now, without waiting to change first.", tip:""},
+    {m:"gogetter", h:"The Go Getter <mark>Method</mark>", who:"Women who play small, feel like a fraud when praised, or still haven't found their purpose.", what:"Speak up, back yourself in work and in life, and go after what you're here to do.", tip:""},
+    {m:"beyond", h:"The Beyond the Mirror <mark>Method</mark>", who:"Women who feel fine in the mirror but not in their life. They overthink every text, settle for less and wait for permission.", what:"Carry yourself with confidence everywhere and go after the job, the partner and the lifestyle.", tip:""},
+    {m:"boundary", h:"The Boundary Boss <mark>Method</mark>", who:"Women who reply \"no worries!\" when it is a worry, cancel their plans for everyone else and apologise for taking up space.", what:"Put yourself first, say no without explaining and stop feeling guilty for it.", tip:""},
+    {m:"comeback", h:"The Comeback <mark>Method</mark>", who:"Women rebuilding after a breakup, a loss or a hard season, who don't recognise themselves anymore.", what:"Pick yourself back up, get your spark back and fall back in love with your life.", tip:""},
     {h:"Not sure which? <mark>Take the quiz.</mark>", p:"", link:"Find my method", tip:"Send the undecided back to the quiz."}
   ]},
   {word:"live", label:"Workshop", frames:[
@@ -346,6 +347,7 @@ function render(){
   if(f.h) html+=`<h2>${f.h}</h2>`;
   if(f.list) html+=`<ul>${f.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   if(f.p) html+=`<p>${f.p}</p>`;
+  if(f.who) html+=`<span class="wk">Who it's for</span><p>${f.who}</p><span class="wk">What changes</span><p>${f.what}</p>`;
   if(f.link) html+=`<div class="sticker">🔗 ${f.link}</div>`;
   if(f.tip) html+=`<div class="tip">Filming note: ${f.tip}</div>`;
   frame.insertAdjacentHTML('beforeend',html);
