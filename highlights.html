@@ -95,12 +95,19 @@
   .frame::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:1.5px;background:var(--margin)}
   .frame .tag{font-family:"Gochi Hand";font-size:16px;color:var(--muted);position:absolute;top:16px;left:52px}
   .frame h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:38px;line-height:1.08;margin-bottom:16px}
-  .frame h2 mark{background:linear-gradient(transparent 35%,var(--hi) 35%,var(--hi) 88%,transparent 88%);color:inherit;padding:0 3px;
+  .frame h2 mark{background:linear-gradient(transparent 35%,var(--mk,var(--hi)) 35%,var(--mk,var(--hi)) 88%,transparent 88%);color:inherit;padding:0 3px;
     -webkit-box-decoration-break:clone;box-decoration-break:clone}
   .frame p{font-family:"Gochi Hand";font-size:22px;line-height:1.35;color:#2E2A24}
   .frame ul{list-style:none;font-family:"Gochi Hand";font-size:21px;line-height:1.5}
   .frame ul li::before{content:"☐  "}
   .frame .tip{margin-top:auto;font-size:12px;color:var(--muted);font-family:"DM Sans";border-top:1px dashed #cfc6b2;padding-top:10px}
+  .mdoodle{flex-shrink:0;align-self:flex-start;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px}
+  .mall{flex-shrink:0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .mall span{flex-shrink:0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center}
+  .mcols{display:flex;gap:12px;overflow-x:auto;padding:4px 22px 8px;scrollbar-width:none}
+  .mcol{flex:0 0 150px;background:#fff;border-radius:16px;padding:16px;text-align:center}
+  .mcol .md{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px}
+  .mcol b{display:block;font-size:14px}.mcol span{font-size:12px;color:var(--muted)}
   .sticker{align-self:flex-start;margin-top:18px;background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;
     box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;gap:6px;align-items:center;color:#3B5BDB}
   .nav{position:absolute;top:0;bottom:0;width:35%;z-index:2}
@@ -136,6 +143,7 @@
     .notes{display:none}
     .phone{width:100%;border-radius:0;padding:0;box-shadow:none}
     .screen{border-radius:0;height:auto;min-height:0;padding-bottom:12px}
+    .story{position:fixed}
     .designs{padding:0 0 40px;margin-top:24px}.designs>h2,.designs>p{padding:0 18px}.style{border-radius:0}
   }
   @media (prefers-reduced-motion:reduce){.bars i.now b{transition:none}}
@@ -192,10 +200,20 @@
 <section class="designs" aria-labelledby="dz">
   <h2 id="dz">Cover designs</h2>
   <p>7 styles, one per row. Swipe each row to see all 7 covers. Tap "Try on profile" to see that style on the phone above. Each cover is a full story size (1080 × 1920), ready to upload.</p>
+  <div class="style"><div class="style-head"><h3>Method colours<small>one colour + doodle per method, used on Instagram, the site and Circle</small></h3></div>
+    <div class="mcols" id="mcols"></div></div>
   <div id="styles"></div>
 </section>
 
 <script>
+const MI={
+ headtoe:{c:"#F2B8B0",ink:"#B4544A",svg:'<circle cx="24" cy="8.5" r="4.5"/><path d="M17 43l4-13-3.5-8.5c0-3.8 2.8-6.3 6.5-6.3s6.5 2.5 6.5 6.3L27 30l4 13z"/><path d="M36.5 11.5c-1.2-1.6-3.7-1.2-3.7.9 0 1.7 2.3 3 3.7 4 1.4-1 3.7-2.3 3.7-4 0-2.1-2.5-2.5-3.7-.9z"/>'},
+ beyond:{c:"#D4C6EE",ink:"#6E58A8",svg:'<ellipse cx="17" cy="18" rx="9.5" ry="12"/><path d="M17 30v12"/><path d="M27 25l13-11"/><path d="M33 13.5h7v7"/><path d="M38 31l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z"/>'},
+ gogetter:{c:"#F6C68A",ink:"#B8661A",svg:'<path d="M29 6l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L29 26.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z"/><path d="M6 30h9M9 36h10M14 42h10"/>'},
+ boundary:{c:"#BBD6B5",ink:"#4E7A4A",svg:'<path d="M24 5l15 5.5v11c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21v-11z"/><path d="M17 23.5l5 5 9-10"/>'},
+ comeback:{c:"#BBD5EE",ink:"#3F6E9C",svg:'<path d="M24 43c-7.7 0-12.5-4.8-12.5-11.3 0-6.4 5.2-9.4 6.5-16.2 3.6 2.7 4.8 6.1 4.8 9 1.9-1.6 3-4.6 2.9-7.7C31.6 20.2 36.5 25 36.5 31.4 36.5 38.1 31.7 43 24 43z"/><path d="M24 43c-3 0-5-2-5-4.7 0-2.8 2.6-4.2 3.3-7 2.6 1.6 6.7 3.8 6.7 7 0 2.7-2 4.7-5 4.7z"/>'}
+};
+const mIcon=(k,sz)=>`<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" fill="none" stroke="${MI[k].ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MI[k].svg}</svg>`;
 const H = [
   {word:"hi!", label:"Start Here", frames:[
     {h:"Hi, I'm <mark>Dani.</mark>", p:"Confidence coach, podcast host, and the woman who had to come back to herself first.", tip:"Dani to camera, 10 sec. Warm, no script feel."},
@@ -217,12 +235,12 @@ const H = [
     {h:"You're <mark>next.</mark>", p:"", link:"Apply now", tip:"End on the apply link."}
   ]},
   {word:"find yours", sm:true, label:"Methods", changed:true, frames:[
-    {h:"5 methods. <mark>Which one is you?</mark>", p:"Each one takes you through Dani's 5 pillars.", tip:"Title card, then one frame per method."},
-    {h:"The Head to Toe <mark>Method</mark>", p:"For you if you pick yourself apart in the mirror and don't feel at home in your own skin.", tip:"One frame per method. \"For you if...\" format."},
-    {h:"The Beyond the Mirror <mark>Method</mark>", p:"For you if you've done the body work, but self doubt still follows you into the job, the relationship, the life you want.", tip:""},
-    {h:"The Go Getter <mark>Method</mark>", p:"For you if imposter syndrome keeps you quiet at work, or you haven't found your purpose yet.", tip:""},
-    {h:"The Boundary Boss <mark>Method</mark>", p:"For you if you say yes when you mean no, and put everyone before yourself.", tip:""},
-    {h:"The Comeback <mark>Method</mark>", p:"For you if a breakup, a loss or a hard season took your spark, and you're ready to rebuild.", tip:""},
+    {all:true, h:"5 methods. <mark>Which one is you?</mark>", p:"Each one takes you through Dani's 5 pillars.", tip:"Title card, then one frame per method."},
+    {m:"headtoe", h:"The Head to Toe <mark>Method</mark>", p:"For you if you pick yourself apart in the mirror and don't feel at home in your own skin.", tip:"One frame per method. \"For you if...\" format."},
+    {m:"beyond", h:"The Beyond the Mirror <mark>Method</mark>", p:"For you if you've done the body work, but self doubt still follows you into the job, the relationship, the life you want.", tip:""},
+    {m:"gogetter", h:"The Go Getter <mark>Method</mark>", p:"For you if imposter syndrome keeps you quiet at work, or you haven't found your purpose yet.", tip:""},
+    {m:"boundary", h:"The Boundary Boss <mark>Method</mark>", p:"For you if you say yes when you mean no, and put everyone before yourself.", tip:""},
+    {m:"comeback", h:"The Comeback <mark>Method</mark>", p:"For you if a breakup, a loss or a hard season took your spark, and you're ready to rebuild.", tip:""},
     {h:"Not sure which? <mark>Take the quiz.</mark>", p:"", link:"Find my method", tip:"Send the undecided back to the quiz."}
   ]},
   {word:"live", label:"Workshop", frames:[
@@ -265,6 +283,9 @@ const STY=[
 ];
 const SLUG=["hi","quiz","wins","methods","live","apply","ask"];
 const stylesEl=document.getElementById('styles');
+const MN={headtoe:"Head to Toe",beyond:"Beyond the Mirror",gogetter:"Go Getter",boundary:"Boundary Boss",comeback:"Comeback"};
+const CN={headtoe:"Blush",beyond:"Lilac",gogetter:"Marigold",boundary:"Sage",comeback:"Sky"};
+document.getElementById('mcols').innerHTML=Object.keys(MI).map(k=>`<div class="mcol"><div class="md" style="background:${MI[k].c}">${mIcon(k,44)}</div><b>${MN[k]}</b><span>${CN[k]} ${MI[k].c}</span></div>`).join('');
 const original=[...row.querySelectorAll('.in')].map(e=>e.innerHTML);
 STY.forEach((st,si)=>{
   const n=si+1, el=document.createElement('div'); el.className='style';
@@ -298,6 +319,9 @@ function render(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ const n=bars.children[idx]; if(n) n.classList.add('now'); }));
   frame.querySelectorAll(':scope > :not(.nav)').forEach(e=>e.remove());
   let html=`<span class="tag">${h.label} · ${idx+1}/${h.frames.length}</span>`;
+  frame.style.setProperty('--mk', f.m?MI[f.m].c:'var(--hi)');
+  if(f.m) html+=`<div class="mdoodle" style="background:${MI[f.m].c}">${mIcon(f.m,64)}</div>`;
+  if(f.all) html+=`<div class="mall">${Object.keys(MI).map(k=>`<span style="background:${MI[k].c}">${mIcon(k,34)}</span>`).join('')}</div>`;
   if(f.h) html+=`<h2>${f.h}</h2>`;
   if(f.p) html+=`<p>${f.p}</p>`;
   if(f.list) html+=`<ul>${f.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
