@@ -206,7 +206,7 @@
 
 <section class="designs" aria-labelledby="dz">
   <h2 id="dz">Cover designs</h2>
-  <p>7 styles, one per row. Swipe each row to see all 7 covers. Tap "Try on profile" to see that style on the phone above. Each cover is a full story size (1080 × 1920), ready to upload.</p>
+  <p>6 styles, one per row. Swipe each row to see all 7 covers. Tap "Try on profile" to see that style on the phone above. Each cover is a full story size (1080 × 1920), ready to upload.</p>
   <div class="style"><div class="style-head"><h3>Methods cover<small>5 options, pick one</small></h3></div>
     <div class="covers" id="mopts"></div></div>
   <div id="styles"></div>
@@ -279,20 +279,19 @@ H.forEach((h,i)=>{
 
 
 const STY=[
-  {n:"Highlighter",d:"the current look, cleaned up"},
-  {n:"Circled in pen",d:"notebook paper, word circled by hand"},
-  {n:"Brushstroke",d:"black with the TCR yellow stroke"},
-  {n:"Doodles",d:"butter yellow, hand drawn icons"},
-  {n:"Sticky notes",d:"yellow post its on cream"},
-  {n:"Serif",d:"quiet serif with a yellow swipe"},
-  {n:"Icon + word",d:"doodle on a highlighter dot"}
+  {f:1,n:"Highlighter",d:"the current look, cleaned up"},
+  {f:3,n:"Brushstroke",d:"black with the TCR yellow stroke"},
+  {f:4,n:"Doodles",d:"butter yellow, hand drawn icons"},
+  {f:5,n:"Sticky notes",d:"yellow post its on cream"},
+  {f:6,n:"Serif",d:"quiet serif with a yellow swipe"},
+  {f:7,n:"Icon + word",d:"doodle on a highlighter dot"}
 ];
 const SLUG=["hi","quiz","wins","methods","live","apply","ask"];
 const stylesEl=document.getElementById('styles');
 const MN={headtoe:"Head to Toe",beyond:"Beyond the Mirror",gogetter:"Go Getter",boundary:"Boundary Boss",comeback:"Comeback"};
 const CN={headtoe:"Blush",beyond:"Lilac",gogetter:"Marigold",boundary:"Sky",comeback:"Sage"};
 const CM={headtoe:"softness and self love",beyond:"self worth, carrying yourself",gogetter:"energy and ambition",boundary:"calm, clear, your own space",comeback:"growth and new life after a hard season"};
-const MO=[["a","Ring of dots"],["b","Highlighter stripes"],["c","Flower"],["d","Sticky notes"],["e","Doodles + find yours"]];
+const MO=[["a","Ring of dots"],["b","Zigzag stack"],["c","Flower"],["d","Taped on"],["e","Emblems + find yours"]];
 document.getElementById('mopts').innerHTML=MO.map(([k,n])=>{const src=`highlights/covers/methods-${k}.jpg`;
   return `<div class="cov"><a href="${src}" target="_blank"><img class="story-img" src="${src}" alt="Methods cover option: ${n}" loading="lazy"></a>
   <div class="row2"><div class="dot"><img src="${src}" alt="" loading="lazy"></div><span>${k.toUpperCase()}. ${n}<a href="${src}" download>Download</a></span></div>
@@ -306,8 +305,8 @@ document.getElementById('mopts').addEventListener('click',e=>{const b=e.target.c
   else t.innerHTML=original[3];});
 const original=[...row.querySelectorAll('.in')].map(e=>e.innerHTML);
 STY.forEach((st,si)=>{
-  const n=si+1, el=document.createElement('div'); el.className='style';
-  el.innerHTML=`<div class="style-head"><h3>${n}. ${st.n}<small>${st.d}</small></h3>
+  const n=st.f, num=si+1, el=document.createElement('div'); el.className='style';
+  el.innerHTML=`<div class="style-head"><h3>${num}. ${st.n}<small>${st.d}</small></h3>
     <div class="style-acts"><button type="button" aria-pressed="false" data-s="${n}">Try on profile</button><a href="highlights/style${n}.zip" download>Download all 7</a></div></div>
     <div class="covers">${H.map((h,j)=>{const src=`highlights/covers/style${n}-${SLUG[j]}.jpg`;
       return `<div class="cov"><a href="${src}" target="_blank"><img class="story-img" src="${src}" alt="${st.n} cover for ${h.label}" loading="lazy"></a>
