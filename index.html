@@ -1051,7 +1051,7 @@ footer h4{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:
       </div>
       <div class="dots dark" id="hq-dots" role="tablist" aria-label="Choose quote"></div>
       <div class="hw">
-        <a class="hw-btn hw-ticket" href="#free" data-link="free"><span class="tk-txt">Join the free workshop<em aria-hidden="true">›</em></span><span class="tk-stub"><span class="tk-live"><span class="live"></span>Live</span><b>Sat 5 Dec</b><span>3pm GMT</span></span></a>
+        <a class="hw-btn hw-ticket" href="#free" data-link="free"><span class="tk-txt">Join the free workshop<em aria-hidden="true">›</em></span><span class="tk-stub"><span class="tk-live"><span class="live"></span>Live</span><b>Sun 13 Dec</b><span>3pm GMT</span></span></a>
         <p class="ql"><svg viewBox="0 0 40 30" fill="none" stroke="#B4382F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M36 26C26 24 12 18 6 6"/><path d="M4 13 6 5l8 2"/></svg><a href="quiz.html">and find your Confidence Type →</a></p>
       </div>
     </div>
@@ -1517,7 +1517,7 @@ const METHODS = {
 })();
 
 // countdown to the next free workshop
-const NEXT_WORKSHOP = "2026-12-05T15:00:00Z";
+const NEXT_WORKSHOP = "2026-12-13T15:00:00Z";
 (function(){ const when=new Date(NEXT_WORKSHOP), els=[...document.querySelectorAll("[data-cd]")]; if(isNaN(when)||!els.length) return;
   const tick=()=>{ let x=Math.max(0,Math.floor((when-Date.now())/1000)); const d=Math.floor(x/86400),h=Math.floor(x%86400/3600),m=Math.floor(x%3600/60),sec=String(x%60).padStart(2,"0");
     els.forEach(e=>e.textContent=d+"d "+h+"h "+m+"m "+sec+"s"); setTimeout(tick,1000); }; tick();
@@ -1764,7 +1764,7 @@ document.addEventListener("change",e=>{ const c=e.target; if(c.name!=="consent"|
   function done(){
     body.innerHTML=`<div class="q-result ap-res wl-done"><h3 id="wl-h" tabindex="-1">You're on the list, ${esc(W.name.split(/\s+/)[0])}</h3>
       <p>We'll let you know the moment the <b>${esc(MS[W.method])}</b> course opens. Your <span class="lock">founding price of $788 is locked in</span>.</p>
-      <p class="wl-next">Don't wait for the course to start. Join Dani's free live workshop on 5 December, 3pm GMT, or apply for her live coaching: the masterclass or 1:1, starting 5 January.</p>
+      <p class="wl-next">Don't wait for the course to start. Join Dani's free live workshop on 13 December, 3pm GMT, or apply for her live coaching: the masterclass or 1:1, starting 5 January.</p>
       <a class="btn" href="${LINKS.free}" target="_blank" rel="noopener" data-wl-t="WaitlistJoinFree">Save my free seat</a>
       <a class="btn line" href="#apply" data-wl-apply data-wl-t="WaitlistApply">Apply for coaching</a></div>`;
     body.querySelector("h3").focus(); }
