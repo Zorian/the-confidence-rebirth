@@ -104,10 +104,6 @@
   .mdoodle{flex-shrink:0;align-self:flex-start;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px}
   .mall{flex-shrink:0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
   .mall span{flex-shrink:0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center}
-  .mcols{display:flex;gap:12px;overflow-x:auto;padding:4px 22px 8px;scrollbar-width:none}
-  .mcol{flex:0 0 150px;background:#fff;border-radius:16px;padding:16px;text-align:center}
-  .mcol .md{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px}
-  .mcol b{display:block;font-size:14px}.mcol span{font-size:12px;color:var(--muted)}
   .sticker{align-self:flex-start;margin-top:18px;background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;
     box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;gap:6px;align-items:center;color:#3B5BDB}
   .nav{position:absolute;top:0;bottom:0;width:35%;z-index:2}
@@ -200,8 +196,6 @@
 <section class="designs" aria-labelledby="dz">
   <h2 id="dz">Cover designs</h2>
   <p>7 styles, one per row. Swipe each row to see all 7 covers. Tap "Try on profile" to see that style on the phone above. Each cover is a full story size (1080 × 1920), ready to upload.</p>
-  <div class="style"><div class="style-head"><h3>Method colours<small>one colour + doodle per method, used on Instagram, the site and Circle</small></h3></div>
-    <div class="mcols" id="mcols"></div></div>
   <div class="style"><div class="style-head"><h3>Methods cover<small>5 options, pick one</small></h3></div>
     <div class="covers" id="mopts"></div></div>
   <div id="styles"></div>
@@ -300,7 +294,6 @@ document.getElementById('mopts').addEventListener('click',e=>{const b=e.target.c
   if(on){b.setAttribute('aria-pressed','true');t.innerHTML=`<img src="highlights/covers/methods-${b.dataset.mo}.jpg" alt="">`;
     window.scrollTo({top:document.getElementById('screen').getBoundingClientRect().top+scrollY-10,behavior:'smooth'});}
   else t.innerHTML=original[3];});
-document.getElementById('mcols').innerHTML=Object.keys(MI).map(k=>`<div class="mcol"><div class="md" style="background:${MI[k].c}">${mIcon(k,44)}</div><b>${MN[k]}</b><span>${CN[k]}: ${CM[k]}</span></div>`).join('');
 const original=[...row.querySelectorAll('.in')].map(e=>e.innerHTML);
 STY.forEach((st,si)=>{
   const n=si+1, el=document.createElement('div'); el.className='style';
