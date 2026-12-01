@@ -943,14 +943,20 @@ section.quiz-band.ruled::after{display:none}
 
 .ch-pills button.on{background:var(--butter);border-color:var(--ink)}
 /* method colours */
-#m-headtoe,.ch-pills button[data-go="0"]{--m-ink:#B4544A;--m-tint:#F2B8B0}
-#m-beyond,.ch-pills button[data-go="1"]{--m-ink:#6E58A8;--m-tint:#D4C6EE}
-#m-gogetter,.ch-pills button[data-go="2"]{--m-ink:#B8661A;--m-tint:#F6C68A}
-#m-boundary,.ch-pills button[data-go="3"]{--m-ink:#3F6E9C;--m-tint:#BBD5EE}
-#m-comeback,.ch-pills button[data-go="4"]{--m-ink:#4E7A4A;--m-tint:#BBD6B5}
+#m-headtoe,.ch-pills button[data-m="headtoe"],.mrow[data-m="headtoe"]{--m-ink:#B4544A;--m-tint:#F2B8B0}
+#m-beyond,.ch-pills button[data-m="beyond"],.mrow[data-m="beyond"]{--m-ink:#6E58A8;--m-tint:#D4C6EE}
+#m-gogetter,.ch-pills button[data-m="gogetter"],.mrow[data-m="gogetter"]{--m-ink:#B8661A;--m-tint:#F6C68A}
+#m-boundary,.ch-pills button[data-m="boundary"],.mrow[data-m="boundary"]{--m-ink:#3F6E9C;--m-tint:#BBD5EE}
+#m-comeback,.ch-pills button[data-m="comeback"],.mrow[data-m="comeback"]{--m-ink:#4E7A4A;--m-tint:#BBD6B5}
 .ch .micon svg,.ch-pills svg{stroke:var(--m-ink,var(--pen))}
 .ch .micon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--m-tint,transparent)}
 .ch .micon svg{width:40px;height:40px}
+/* method colours in the offer pickers (option C) */
+.mrow{justify-content:flex-start;border-left:6px solid var(--m-tint,transparent)}
+.mrow span{flex:1}
+.mrow .mico{width:22px;height:22px;flex:none;fill:none;stroke:var(--m-ink,var(--pen));stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mrow[aria-pressed="true"]{background:var(--m-tint,var(--butter));border-color:var(--m-ink,var(--ink));border-left-color:var(--m-ink,var(--ink))}
+
 @media (max-width:760px){.chrow{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.ch-pills{gap:8px}.ch-pills button{padding:8px 14px;font-size:13px}}
 
 /* final + phone band */
@@ -1105,7 +1111,7 @@ footer h4{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:
     <p class="m-note">one coach, five ways in</p>
     <h2 id="methods-h">Find your <span class="pen c orbit">method</span></h2>
     <p class="lede">Confidence coaching for women. Get your confidence back, starting from where you are right now.</p>
-    <div class="ch-pills" role="group" aria-label="Jump to a method"><button type="button" data-go="0"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="8.5" r="4.5"/><path d="M17 43l4-13-3.5-8.5c0-3.8 2.8-6.3 6.5-6.3s6.5 2.5 6.5 6.3L27 30l4 13z"/><path d="M36.5 11.5c-1.2-1.6-3.7-1.2-3.7.9 0 1.7 2.3 3 3.7 4 1.4-1 3.7-2.3 3.7-4 0-2.1-2.5-2.5-3.7-.9z"/></svg>Head to Toe</button><button type="button" data-go="1"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="22" cy="18" r="12"/><path d="M22 30v14"/><path d="M16 13a7 7 0 0 1 6-4"/><path d="M40 6l1.4 3.2 3.2 1.4-3.2 1.4L40 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z"/></svg>Beyond the Mirror</button><button type="button" data-go="2"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M29 6l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L29 26.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z"/><path d="M6 30h9M9 36h10M14 42h10"/></svg>Go Getter</button><button type="button" data-go="3"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 5l15 5.5v11c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21v-11z"/><path d="M17 23.5l5 5 9-10"/></svg>Boundary Boss</button><button type="button" data-go="4"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 43c-7.7 0-12.5-4.8-12.5-11.3 0-6.4 5.2-9.4 6.5-16.2 3.6 2.7 4.8 6.1 4.8 9 1.9-1.6 3-4.6 2.9-7.7C31.6 20.2 36.5 25 36.5 31.4 36.5 38.1 31.7 43 24 43z"/><path d="M24 43c-3 0-5-2-5-4.7 0-2.8 2.6-4.2 3.3-7 2.6 1.6 6.7 3.8 6.7 7 0 2.7-2 4.7-5 4.7z"/></svg>Comeback</button></div>
+    <div class="ch-pills" role="group" aria-label="Jump to a method"><button type="button" data-go="0" data-m="headtoe"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="8.5" r="4.5"/><path d="M17 43l4-13-3.5-8.5c0-3.8 2.8-6.3 6.5-6.3s6.5 2.5 6.5 6.3L27 30l4 13z"/><path d="M36.5 11.5c-1.2-1.6-3.7-1.2-3.7.9 0 1.7 2.3 3 3.7 4 1.4-1 3.7-2.3 3.7-4 0-2.1-2.5-2.5-3.7-.9z"/></svg>Head to Toe</button><button type="button" data-go="1" data-m="gogetter"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M29 6l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L29 26.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z"/><path d="M6 30h9M9 36h10M14 42h10"/></svg>Go Getter</button><button type="button" data-go="2" data-m="beyond"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="22" cy="18" r="12"/><path d="M22 30v14"/><path d="M16 13a7 7 0 0 1 6-4"/><path d="M40 6l1.4 3.2 3.2 1.4-3.2 1.4L40 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z"/></svg>Beyond the Mirror</button><button type="button" data-go="3" data-m="boundary"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 5l15 5.5v11c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21v-11z"/><path d="M17 23.5l5 5 9-10"/></svg>Boundary Boss</button><button type="button" data-go="4" data-m="comeback"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 43c-7.7 0-12.5-4.8-12.5-11.3 0-6.4 5.2-9.4 6.5-16.2 3.6 2.7 4.8 6.1 4.8 9 1.9-1.6 3-4.6 2.9-7.7C31.6 20.2 36.5 25 36.5 31.4 36.5 38.1 31.7 43 24 43z"/><path d="M24 43c-3 0-5-2-5-4.7 0-2.8 2.6-4.2 3.3-7 2.6 1.6 6.7 3.8 6.7 7 0 2.7-2 4.7-5 4.7z"/></svg>Comeback</button></div>
     <div class="chrow" id="chrow" tabindex="0" aria-label="The five methods, swipe to see them all">
       <article class="ch" id="m-headtoe">
         <span class="ch-big" aria-hidden="true">1</span>
@@ -1117,25 +1123,25 @@ footer h4{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:
         <p><b>What changes</b> Feel good in your body as it is now, without waiting to change first.</p>
         <a class="btn" href="#offers" data-pick="headtoe">See how to start</a>
       </article>
-      <article class="ch" id="m-beyond">
+      <article class="ch" id="m-gogetter">
         <span class="ch-big" aria-hidden="true">2</span>
         <span class="ch-lab">Chapter 2</span>
-        <span class="micon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="22" cy="18" r="12"/><path d="M22 30v14"/><path d="M16 13a7 7 0 0 1 6-4"/><path d="M40 6l1.4 3.2 3.2 1.4-3.2 1.4L40 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z"/></svg></span>
-        <span class="mstat" hidden data-ms="beyond">Open now</span>
-        <h3><small>The</small>Beyond the Mirror<small>Method</small></h3>
-        <p><b>Who it's for</b> Women who've worked on body confidence but still doubt themselves day to day.</p>
-        <p><b>What changes</b> Carry yourself with confidence everywhere and go after the job, the partner and the lifestyle.</p>
-        <a class="btn" href="#offers" data-pick="beyond">See how to start</a>
-      </article>
-      <article class="ch" id="m-gogetter">
-        <span class="ch-big" aria-hidden="true">3</span>
-        <span class="ch-lab">Chapter 3</span>
         <span class="micon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M29 6l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L29 26.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z"/><path d="M6 30h9M9 36h10M14 42h10"/></svg></span>
         <span class="mstat" hidden data-ms="gogetter">Open now</span>
         <h3><small>The</small>Go Getter<small>Method</small></h3>
         <p><b>Who it's for</b> Women with imposter syndrome who don't speak up for themselves, or haven't found their purpose yet.</p>
         <p><b>What changes</b> Speak up, back yourself at work and go after what you're here to do.</p>
         <a class="btn" href="#offers" data-pick="gogetter">See how to start</a>
+      </article>
+      <article class="ch" id="m-beyond">
+        <span class="ch-big" aria-hidden="true">3</span>
+        <span class="ch-lab">Chapter 3</span>
+        <span class="micon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="22" cy="18" r="12"/><path d="M22 30v14"/><path d="M16 13a7 7 0 0 1 6-4"/><path d="M40 6l1.4 3.2 3.2 1.4-3.2 1.4L40 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z"/></svg></span>
+        <span class="mstat" hidden data-ms="beyond">Open now</span>
+        <h3><small>The</small>Beyond the Mirror<small>Method</small></h3>
+        <p><b>Who it's for</b> Women who've worked on body confidence but still doubt themselves day to day.</p>
+        <p><b>What changes</b> Carry yourself with confidence everywhere and go after the job, the partner and the lifestyle.</p>
+        <a class="btn" href="#offers" data-pick="beyond">See how to start</a>
       </article>
       <article class="ch" id="m-boundary">
         <span class="ch-big" aria-hidden="true">4</span>
@@ -1275,21 +1281,21 @@ footer h4{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:
       <article class="offer" id="course">
         <span class="tier">5 courses, one per method</span><h3>The Downloadable Course</h3>
         <div class="price">$888<small>Coming soon. Waitlist founding price: $788</small></div>
-        <div class="mwrap"><p class="mpick">Pick your method</p><div class="mrows" role="group" aria-label="Choose your method"><button type="button" class="mrow" data-m="headtoe" aria-pressed="false"><span>Head to Toe</span><i data-st="headtoe"></i></button><button type="button" class="mrow" data-m="beyond" aria-pressed="false"><span>Beyond the Mirror</span><i data-st="beyond"></i></button><button type="button" class="mrow" data-m="gogetter" aria-pressed="false"><span>Go Getter</span><i data-st="gogetter"></i></button><button type="button" class="mrow" data-m="boundary" aria-pressed="false"><span>Boundary Boss</span><i data-st="boundary"></i></button><button type="button" class="mrow" data-m="comeback" aria-pressed="false"><span>Comeback</span><i data-st="comeback"></i></button></div></div>
+        <div class="mwrap"><p class="mpick">Pick your method</p><div class="mrows" role="group" aria-label="Choose your method"><button type="button" class="mrow" data-m="headtoe" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="8.5" r="4.5"/><path d="M17 43l4-13-3.5-8.5c0-3.8 2.8-6.3 6.5-6.3s6.5 2.5 6.5 6.3L27 30l4 13z"/><path d="M36.5 11.5c-1.2-1.6-3.7-1.2-3.7.9 0 1.7 2.3 3 3.7 4 1.4-1 3.7-2.3 3.7-4 0-2.1-2.5-2.5-3.7-.9z"/></svg><span>Head to Toe</span><i data-st="headtoe"></i></button><button type="button" class="mrow" data-m="gogetter" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><path d="M29 6l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L29 26.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z"/><path d="M6 30h9M9 36h10M14 42h10"/></svg><span>Go Getter</span><i data-st="gogetter"></i></button><button type="button" class="mrow" data-m="beyond" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><circle cx="22" cy="18" r="12"/><path d="M22 30v14"/><path d="M16 13a7 7 0 0 1 6-4"/><path d="M40 6l1.4 3.2 3.2 1.4-3.2 1.4L40 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z"/></svg><span>Beyond the Mirror</span><i data-st="beyond"></i></button><button type="button" class="mrow" data-m="boundary" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 5l15 5.5v11c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21v-11z"/><path d="M17 23.5l5 5 9-10"/></svg><span>Boundary Boss</span><i data-st="boundary"></i></button><button type="button" class="mrow" data-m="comeback" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 43c-7.7 0-12.5-4.8-12.5-11.3 0-6.4 5.2-9.4 6.5-16.2 3.6 2.7 4.8 6.1 4.8 9 1.9-1.6 3-4.6 2.9-7.7C31.6 20.2 36.5 25 36.5 31.4 36.5 38.1 31.7 43 24 43z"/><path d="M24 43c-3 0-5-2-5-4.7 0-2.8 2.6-4.2 3.3-7 2.6 1.6 6.7 3.8 6.7 7 0 2.7-2 4.7-5 4.7z"/></svg><span>Comeback</span><i data-st="comeback"></i></button></div></div>
         <ul><li>Pre-recorded by Dani, yours to keep</li><li>Go at your own pace</li></ul>
         <div class="act"><a class="btn" id="course-cta" href="#"></a><small id="course-note"></small></div>
       </article>
       <article class="offer featured" id="masterclass">
         <span class="tier">5 groups, 20 women each</span><h3>The 20 Woman Masterclass</h3>
         <div class="price">By application<small>Starts 5 January 2027. Payment plans available.</small></div>
-        <div class="mwrap"><p class="mpick">Pick your group</p><div class="mrows" role="group" aria-label="Choose your method"><button type="button" class="mrow" data-m="headtoe" aria-pressed="false"><span>Head to Toe</span><i data-st="headtoe"></i></button><button type="button" class="mrow" data-m="beyond" aria-pressed="false"><span>Beyond the Mirror</span><i data-st="beyond"></i></button><button type="button" class="mrow" data-m="gogetter" aria-pressed="false"><span>Go Getter</span><i data-st="gogetter"></i></button><button type="button" class="mrow" data-m="boundary" aria-pressed="false"><span>Boundary Boss</span><i data-st="boundary"></i></button><button type="button" class="mrow" data-m="comeback" aria-pressed="false"><span>Comeback</span><i data-st="comeback"></i></button></div></div>
+        <div class="mwrap"><p class="mpick">Pick your group</p><div class="mrows" role="group" aria-label="Choose your method"><button type="button" class="mrow" data-m="headtoe" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="8.5" r="4.5"/><path d="M17 43l4-13-3.5-8.5c0-3.8 2.8-6.3 6.5-6.3s6.5 2.5 6.5 6.3L27 30l4 13z"/><path d="M36.5 11.5c-1.2-1.6-3.7-1.2-3.7.9 0 1.7 2.3 3 3.7 4 1.4-1 3.7-2.3 3.7-4 0-2.1-2.5-2.5-3.7-.9z"/></svg><span>Head to Toe</span><i data-st="headtoe"></i></button><button type="button" class="mrow" data-m="gogetter" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><path d="M29 6l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L29 26.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z"/><path d="M6 30h9M9 36h10M14 42h10"/></svg><span>Go Getter</span><i data-st="gogetter"></i></button><button type="button" class="mrow" data-m="beyond" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><circle cx="22" cy="18" r="12"/><path d="M22 30v14"/><path d="M16 13a7 7 0 0 1 6-4"/><path d="M40 6l1.4 3.2 3.2 1.4-3.2 1.4L40 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z"/></svg><span>Beyond the Mirror</span><i data-st="beyond"></i></button><button type="button" class="mrow" data-m="boundary" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 5l15 5.5v11c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21v-11z"/><path d="M17 23.5l5 5 9-10"/></svg><span>Boundary Boss</span><i data-st="boundary"></i></button><button type="button" class="mrow" data-m="comeback" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 43c-7.7 0-12.5-4.8-12.5-11.3 0-6.4 5.2-9.4 6.5-16.2 3.6 2.7 4.8 6.1 4.8 9 1.9-1.6 3-4.6 2.9-7.7C31.6 20.2 36.5 25 36.5 31.4 36.5 38.1 31.7 43 24 43z"/><path d="M24 43c-3 0-5-2-5-4.7 0-2.8 2.6-4.2 3.3-7 2.6 1.6 6.7 3.8 6.7 7 0 2.7-2 4.7-5 4.7z"/></svg><span>Comeback</span><i data-st="comeback"></i></button></div></div>
         <ul><li>5 weeks live with Dani, one pillar a week</li><li>Daily tasks and prompts to work on between calls</li><li>Workbooks and materials for every pillar</li><li>Ask questions and get coached live</li><li>Replays of every call, so you never miss a week</li><li>A private group chat of like-minded women, with daily check ins for accountability and support</li><li>Plus your method's recorded course, free when it launches</li></ul>
         <div class="act"><a class="btn" id="class-cta" href="#"></a><small id="class-note"></small></div>
       </article>
       <article class="offer" id="one">
         <span class="tier">1:1, 10 women only</span><h3>1:1 with Dani</h3>
         <div class="price">By application<small>Starts 5 January 2027. Payment plans available.</small></div>
-        <div class="mwrap"><p class="mpick">Choose your method</p><div class="mrows" role="group" aria-label="Choose your method"><button type="button" class="mrow" data-m="headtoe" aria-pressed="false"><span>Head to Toe</span></button><button type="button" class="mrow" data-m="beyond" aria-pressed="false"><span>Beyond the Mirror</span></button><button type="button" class="mrow" data-m="gogetter" aria-pressed="false"><span>Go Getter</span></button><button type="button" class="mrow" data-m="boundary" aria-pressed="false"><span>Boundary Boss</span></button><button type="button" class="mrow" data-m="comeback" aria-pressed="false"><span>Comeback</span></button></div></div>
+        <div class="mwrap"><p class="mpick">Choose your method</p><div class="mrows" role="group" aria-label="Choose your method"><button type="button" class="mrow" data-m="headtoe" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="8.5" r="4.5"/><path d="M17 43l4-13-3.5-8.5c0-3.8 2.8-6.3 6.5-6.3s6.5 2.5 6.5 6.3L27 30l4 13z"/><path d="M36.5 11.5c-1.2-1.6-3.7-1.2-3.7.9 0 1.7 2.3 3 3.7 4 1.4-1 3.7-2.3 3.7-4 0-2.1-2.5-2.5-3.7-.9z"/></svg><span>Head to Toe</span></button><button type="button" class="mrow" data-m="gogetter" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><path d="M29 6l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L29 26.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z"/><path d="M6 30h9M9 36h10M14 42h10"/></svg><span>Go Getter</span></button><button type="button" class="mrow" data-m="beyond" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><circle cx="22" cy="18" r="12"/><path d="M22 30v14"/><path d="M16 13a7 7 0 0 1 6-4"/><path d="M40 6l1.4 3.2 3.2 1.4-3.2 1.4L40 15.2l-1.4-3.2-3.2-1.4 3.2-1.4z"/></svg><span>Beyond the Mirror</span></button><button type="button" class="mrow" data-m="boundary" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 5l15 5.5v11c0 10-6.5 16.5-15 21-8.5-4.5-15-11-15-21v-11z"/><path d="M17 23.5l5 5 9-10"/></svg><span>Boundary Boss</span></button><button type="button" class="mrow" data-m="comeback" aria-pressed="false"><svg class="mico" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 43c-7.7 0-12.5-4.8-12.5-11.3 0-6.4 5.2-9.4 6.5-16.2 3.6 2.7 4.8 6.1 4.8 9 1.9-1.6 3-4.6 2.9-7.7C31.6 20.2 36.5 25 36.5 31.4 36.5 38.1 31.7 43 24 43z"/><path d="M24 43c-3 0-5-2-5-4.7 0-2.8 2.6-4.2 3.3-7 2.6 1.6 6.7 3.8 6.7 7 0 2.7-2 4.7-5 4.7z"/></svg><span>Comeback</span></button></div></div>
         <ul><li>10 weeks of 1:1 calls, two weeks per pillar</li><li>Fully personalised to you</li><li>A daily plan built for you, with tasks set by Dani</li><li>Workbooks and materials for every pillar</li><li>Dani checks your progress and adjusts your plan each week</li><li>Dani on WhatsApp, voice notes and texts any time</li><li>Optional private group chat with like-minded women</li><li>Plus your method's recorded course, free when it launches</li></ul>
         <div class="act"><a class="btn" href="#apply-one">Apply for 1:1</a><small>2 minute application. Hold your spot or book a call.</small></div>
       </article>
@@ -1422,8 +1428,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // the five methods: open:false switches a method to the waitlist. Paste each checkout and application link
 const METHODS = {
   headtoe: { name:"Head to Toe", open:true, course:"#", apply:"#" },
-  beyond: { name:"Beyond the Mirror", open:true, course:"#", apply:"#" },
   gogetter: { name:"Go Getter", open:true, course:"#", apply:"#" },
+  beyond: { name:"Beyond the Mirror", open:true, course:"#", apply:"#" },
   boundary: { name:"Boundary Boss", open:true, course:"#", apply:"#" },
   comeback: { name:"Comeback", open:true, course:"#", apply:"#" }
 };
@@ -1649,7 +1655,7 @@ const PAY = {
   const dlg=document.getElementById("apply"), body=document.getElementById("ap-body"), dots=[...document.querySelectorAll("#ap-dots i")];
   if(!dlg||!dlg.showModal) return;
   const OFF={ masterclass:{name:"The 20 Woman Masterclass",price:"$3,333",short:"5 weeks live with Dani in a group of 20"}, one:{name:"1:1 with Dani",price:"$8,888",short:"10 weeks, just you and Dani"} };
-  const MS={headtoe:"The Head to Toe Method",beyond:"The Beyond the Mirror Method",gogetter:"The Go Getter Method",boundary:"The Boundary Boss Method",comeback:"The Comeback Method"};
+  const MS={headtoe:"The Head to Toe Method",gogetter:"The Go Getter Method",beyond:"The Beyond the Mirror Method",boundary:"The Boundary Boss Method",comeback:"The Comeback Method"};
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const track=(n,d)=>{ try{ window.fbq&&fbq("trackCustom",n,d); window.gtag&&gtag("event",n,d); }catch(e){} };
   let A={}, steps=[];
@@ -1733,7 +1739,7 @@ document.addEventListener("change",e=>{ const c=e.target; if(c.name!=="consent"|
 // course waitlist: short form logs to the Sheet (same PAY.hook), then sends her into the free community
 (function(){
   const dlg=document.getElementById("wl"), body=document.getElementById("wl-body"); if(!dlg||!dlg.showModal) return;
-  const MS={headtoe:"Head to Toe",beyond:"Beyond the Mirror",gogetter:"Go Getter",boundary:"Boundary Boss",comeback:"Comeback"};
+  const MS={headtoe:"Head to Toe",gogetter:"Go Getter",beyond:"Beyond the Mirror",boundary:"Boundary Boss",comeback:"Comeback"};
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const track=(n,d)=>{ try{ window.fbq&&fbq("trackCustom",n,d); window.gtag&&gtag("event",n,d); }catch(e){} };
   const post=d=>fetch(PAY.hook,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)});
