@@ -107,6 +107,10 @@
   .frame.vid{padding:0;background:#000}.frame.vid::before{display:none}
   .fvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .vtip{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(251,248,241,.92);border-radius:8px;padding:8px 10px;border:0;z-index:1}
+  .snav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px 10px}
+  .snav button{flex:0 0 auto;background:#fff;color:#1C1A17;border:0;border-radius:999px;padding:10px 18px;font:600 14px "DM Sans",sans-serif;cursor:pointer}
+  .snav button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+  .snav span{color:#fff;font-size:12px;opacity:.85}
   .sticker{align-self:flex-start;margin-top:18px;background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;
     box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;gap:6px;align-items:center;color:#3B5BDB}
   .nav{position:absolute;top:0;bottom:0;width:35%;z-index:2}
@@ -177,6 +181,7 @@
         <div class="frame" id="frame">
           <div class="nav l" id="prev"></div><div class="nav r" id="next"></div>
         </div>
+        <div class="snav"><button type="button" id="bPrev" aria-label="Previous story">&#8249; Back</button><span id="sCount"></span><button type="button" id="bNext" aria-label="Next story">Next &#8250;</button></div>
       </div>
     </div>
   </div>
@@ -325,6 +330,7 @@ function close(){story.classList.remove('open'); clearTimeout(timer);}
 function render(){
   const h=H[cur], f=h.frames[idx];
   document.getElementById('sTitle').textContent=h.label;
+  document.getElementById('sCount').textContent=`${idx+1} / ${h.frames.length}`;
   bars.innerHTML=h.frames.map((_,j)=>`<i class="${j<idx?'done':''}"><b></b></i>`).join('');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ const n=bars.children[idx]; if(n){ n.querySelector('b').style.transitionDuration=(f.dur||5)+'s'; n.classList.add('now'); } }));
   frame.querySelectorAll(':scope > :not(.nav)').forEach(e=>e.remove());
@@ -348,6 +354,8 @@ function prev(){ if(idx>0){idx--;} else if(cur>0){cur--;idx=H[cur].frames.length
 document.getElementById('next').onclick=next;
 document.getElementById('prev').onclick=prev;
 document.getElementById('close').onclick=close;
+document.getElementById('bNext').onclick=next;
+document.getElementById('bPrev').onclick=prev;
 document.addEventListener('keydown',e=>{ if(!story.classList.contains('open'))return;
   if(e.key==='ArrowRight')next(); if(e.key==='ArrowLeft')prev(); if(e.key==='Escape')close(); });
 </script>
