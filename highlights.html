@@ -202,6 +202,8 @@
   <p>7 styles, one per row. Swipe each row to see all 7 covers. Tap "Try on profile" to see that style on the phone above. Each cover is a full story size (1080 × 1920), ready to upload.</p>
   <div class="style"><div class="style-head"><h3>Method colours<small>one colour + doodle per method, used on Instagram, the site and Circle</small></h3></div>
     <div class="mcols" id="mcols"></div></div>
+  <div class="style"><div class="style-head"><h3>Methods cover<small>5 options, pick one</small></h3></div>
+    <div class="covers" id="mopts"></div></div>
   <div id="styles"></div>
 </section>
 
@@ -285,7 +287,20 @@ const SLUG=["hi","quiz","wins","methods","live","apply","ask"];
 const stylesEl=document.getElementById('styles');
 const MN={headtoe:"Head to Toe",beyond:"Beyond the Mirror",gogetter:"Go Getter",boundary:"Boundary Boss",comeback:"Comeback"};
 const CN={headtoe:"Blush",beyond:"Lilac",gogetter:"Marigold",boundary:"Sage",comeback:"Sky"};
-document.getElementById('mcols').innerHTML=Object.keys(MI).map(k=>`<div class="mcol"><div class="md" style="background:${MI[k].c}">${mIcon(k,44)}</div><b>${MN[k]}</b><span>${CN[k]} ${MI[k].c}</span></div>`).join('');
+const CM={headtoe:"softness and self love",beyond:"self worth, carrying yourself",gogetter:"energy and ambition",boundary:"calm, grounded, protected",comeback:"clear skies after the storm"};
+const MO=[["a","Ring of dots"],["b","Highlighter stripes"],["c","Flower"],["d","Sticky notes"],["e","Doodles + find yours"]];
+document.getElementById('mopts').innerHTML=MO.map(([k,n])=>{const src=`highlights/covers/methods-${k}.jpg`;
+  return `<div class="cov"><a href="${src}" target="_blank"><img class="story-img" src="${src}" alt="Methods cover option: ${n}" loading="lazy"></a>
+  <div class="row2"><div class="dot"><img src="${src}" alt="" loading="lazy"></div><span>${k.toUpperCase()}. ${n}<a href="${src}" download>Download</a></span></div>
+  <div class="style-acts" style="justify-content:center;margin-top:8px"><button type="button" aria-pressed="false" data-mo="${k}">Try on profile</button></div></div>`}).join('');
+document.getElementById('mopts').addEventListener('click',e=>{const b=e.target.closest('button[data-mo]');if(!b)return;
+  const on=b.getAttribute('aria-pressed')!=='true';
+  document.querySelectorAll('button[data-mo]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  const t=row.querySelectorAll('.in')[3];
+  if(on){b.setAttribute('aria-pressed','true');t.innerHTML=`<img src="highlights/covers/methods-${b.dataset.mo}.jpg" alt="">`;
+    window.scrollTo({top:document.getElementById('screen').getBoundingClientRect().top+scrollY-10,behavior:'smooth'});}
+  else t.innerHTML=original[3];});
+document.getElementById('mcols').innerHTML=Object.keys(MI).map(k=>`<div class="mcol"><div class="md" style="background:${MI[k].c}">${mIcon(k,44)}</div><b>${MN[k]}</b><span>${CN[k]}: ${CM[k]}</span></div>`).join('');
 const original=[...row.querySelectorAll('.in')].map(e=>e.innerHTML);
 STY.forEach((st,si)=>{
   const n=si+1, el=document.createElement('div'); el.className='style';
