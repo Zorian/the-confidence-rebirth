@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Confidence Rebirth · Highlights order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gochi+Hand&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF8F1;
+    --desk:#E6DFD0;
+    --ink:#1C1A17;
+    --muted:#7A7468;
+    --line:#D9E3EC;
+    --margin:#E9B7B0;
+    --hi:#F7E37A;
+    --ring:#DCDCDC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--desk);font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);
+    min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:28px 12px}
+  .wrap{display:flex;gap:48px;align-items:flex-start;max-width:1000px}
+  .notes{max-width:330px;padding-top:40px}
+  .notes h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1.05;margin-bottom:14px}
+  .notes h1 mark{background:linear-gradient(transparent 30%,var(--hi) 30%,var(--hi) 85%,transparent 85%);color:inherit;padding:0 4px}
+  .notes p{color:var(--muted);line-height:1.55;font-size:15px;margin-bottom:12px}
+  .notes ol{padding-left:20px;line-height:1.9;font-size:15px}
+  .notes ol b{font-weight:700}
+  .notes .new{font-family:"Gochi Hand";font-size:18px;color:#B5473A;margin-left:4px}
+
+  /* phone */
+  .phone{width:390px;max-width:100%;background:#fff;border-radius:44px;padding:14px;
+    box-shadow:0 30px 60px -20px rgba(60,45,20,.35),inset 0 0 0 2px #eee;flex-shrink:0}
+  .screen{border-radius:32px;overflow:hidden;background:#fff;position:relative;height:780px}
+  .status{display:flex;justify-content:space-between;padding:12px 26px 6px;font-size:14px;font-weight:700}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 12px}
+  .top .handle{font-weight:700;font-size:20px}
+  .profile{display:flex;align-items:center;gap:22px;padding:4px 18px 10px}
+  .avatar{width:86px;height:86px;border-radius:50%;background:#111;display:grid;place-items:center;flex-shrink:0;
+    box-shadow:0 0 0 3px #fff,0 0 0 5px var(--hi)}
+  .avatar span{font-family:"Gochi Hand";font-size:26px;color:#111;background:var(--hi);padding:0 8px;transform:rotate(-4deg)}
+  .stats{display:flex;gap:22px;text-align:center;font-size:13px}
+  .stats b{display:block;font-size:17px}
+  .bio{padding:0 18px 12px;font-size:14px;line-height:1.4}
+  .bio b{display:block}
+  .bio a{color:#00376B;font-weight:500;text-decoration:none}
+  .btns{display:flex;gap:6px;padding:0 18px 14px}
+  .btns div{flex:1;background:#EFEFEF;border-radius:8px;text-align:center;padding:8px;font-weight:600;font-size:14px}
+
+  /* highlights row */
+  .hl-row{display:flex;gap:14px;overflow-x:auto;padding:6px 18px 16px;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .hl-row::-webkit-scrollbar{display:none}
+  .hl{flex:0 0 auto;width:74px;text-align:center;background:none;border:0;cursor:pointer;scroll-snap-align:start;font:inherit;color:inherit}
+  .hl:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
+  .circle{width:74px;height:74px;border-radius:50%;border:2px solid var(--ring);padding:4px;position:relative}
+  .circle .in{width:100%;height:100%;border-radius:50%;background:#F8F5EC;overflow:hidden;display:flex;align-items:center;position:relative}
+  .circle .band{width:100%;height:30%;background:var(--hi);display:grid;place-items:center;
+    font-family:"Gochi Hand",cursive;font-size:17px;line-height:1;white-space:nowrap}
+  .circle .band.sm{font-size:14px}
+  .hl .lbl{display:block;font-size:12px;margin-top:6px;white-space:nowrap}
+  .hl.added .circle::after{content:"new";position:absolute;top:-6px;right:-8px;font-family:"Gochi Hand";font-size:13px;
+    background:#fff;color:#B5473A;border:1.5px solid #B5473A;border-radius:10px;padding:0 5px;transform:rotate(8deg)}
+  .hl.changed .circle::after{content:"renamed";position:absolute;top:-6px;right:-14px;font-family:"Gochi Hand";font-size:12px;
+    background:#fff;color:#8A6D00;border:1.5px solid #C9A800;border-radius:10px;padding:0 5px;transform:rotate(8deg)}
+  .fold{position:absolute;left:0;right:0;pointer-events:none}
+  .swipe-hint{font-family:"Gochi Hand";color:var(--muted);font-size:15px;padding:0 18px 8px;display:flex;justify-content:space-between}
+
+  .tabs{display:flex;border-top:1px solid #eee}
+  .tabs div{flex:1;text-align:center;padding:10px;font-size:18px;color:#999}
+  .tabs div:first-child{color:#111;border-bottom:1.5px solid #111}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .grid div{aspect-ratio:4/5;background:repeating-linear-gradient(var(--paper) 0 17px,var(--line) 17px 18px);position:relative}
+  .grid div:nth-child(2){background:#EFE7D6}
+  .grid div:nth-child(1)::after{content:"📌";position:absolute;top:6px;right:6px;font-size:12px}
+  .grid div:nth-child(2)::after{content:"📌";position:absolute;top:6px;right:6px;font-size:12px}
+
+  /* story viewer */
+  .story{position:absolute;inset:0;background:#000;display:none;flex-direction:column;z-index:10}
+  .story.open{display:flex}
+  .bars{display:flex;gap:4px;padding:12px 10px 8px}
+  .bars i{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+  .bars i b{display:block;height:100%;width:0;background:#fff}
+  .bars i.done b{width:100%}
+  .bars i.now b{width:100%;transition:width 5s linear}
+  .s-head{display:flex;align-items:center;gap:8px;padding:2px 12px 10px;color:#fff;font-size:13px;font-weight:600}
+  .s-head .mini{width:28px;height:28px;border-radius:50%;background:#F8F5EC;overflow:hidden;display:flex;align-items:center}
+  .s-head .mini span{width:100%;height:32%;background:var(--hi)}
+  .s-head .x{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+  .frame{flex:1;margin:0 6px 6px;border-radius:14px;position:relative;overflow:hidden;
+    background:repeating-linear-gradient(var(--paper) 0 31px,var(--line) 31px 32px);
+    padding:46px 26px 26px 52px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;user-select:none}
+  .frame::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:1.5px;background:var(--margin)}
+  .frame .tag{font-family:"Gochi Hand";font-size:16px;color:var(--muted);position:absolute;top:16px;left:52px}
+  .frame h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:38px;line-height:1.08;margin-bottom:16px}
+  .frame h2 mark{background:linear-gradient(transparent 35%,var(--hi) 35%,var(--hi) 88%,transparent 88%);color:inherit;padding:0 3px;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .frame p{font-family:"Gochi Hand";font-size:22px;line-height:1.35;color:#2E2A24}
+  .frame ul{list-style:none;font-family:"Gochi Hand";font-size:21px;line-height:1.5}
+  .frame ul li::before{content:"☐  "}
+  .frame .tip{margin-top:auto;font-size:12px;color:var(--muted);font-family:"DM Sans";border-top:1px dashed #cfc6b2;padding-top:10px}
+  .sticker{align-self:flex-start;margin-top:18px;background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;
+    box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;gap:6px;align-items:center;color:#3B5BDB}
+  .nav{position:absolute;top:0;bottom:0;width:35%;z-index:2}
+  .nav.l{left:0}.nav.r{right:0}
+
+  @media (max-width:820px){
+    body{padding:0;background:#fff}
+    .wrap{flex-direction:column;gap:0}
+    .notes{display:none}
+    .phone{width:100%;border-radius:0;padding:0;box-shadow:none}
+    .screen{border-radius:0;height:100svh}
+  }
+  @media (prefers-reduced-motion:reduce){.bars i.now b{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="status"><span>13:19</span><span>●●● ▮</span></div>
+      <div class="top"><span class="handle">theconfidencerebirth</span><span>☰</span></div>
+      <div class="profile">
+        <div class="avatar"><span>TCR</span></div>
+        <div class="stats">
+          <div><b>3</b>posts</div><div><b>1,204</b>followers</div><div><b>12</b>following</div>
+        </div>
+      </div>
+      <div class="bio">
+        <b>The Confidence Rebirth</b>
+        Your rebirth starts now ☆<br>
+        Confidence coaching with Dani DMC<br>
+        Take the free confidence quiz ↓<br>
+        <a href="#">theconfidencerebirth.com</a>
+      </div>
+      <div class="btns"><div>Follow</div><div>Message</div></div>
+
+      <div class="hl-row" id="row"></div>
+
+      <div class="story" id="story" role="dialog" aria-modal="true" aria-label="Highlight preview">
+        <div class="bars" id="bars"></div>
+        <div class="s-head"><div class="mini"><span></span></div><span id="sTitle"></span><button class="x" id="close" aria-label="Close">×</button></div>
+        <div class="frame" id="frame">
+          <div class="nav l" id="prev"></div><div class="nav r" id="next"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <h1>Highlights, in <mark>order</mark></h1>
+    <p>Swipe the row. Tap any circle to preview the frames that go inside it. Tap the right side of a story for the next frame.</p>
+    <ol>
+      <li><b>Start Here</b></li>
+      <li><b>Quiz</b></li>
+      <li><b>Results</b></li>
+      <li><b>Methods</b></li>
+      <li><b>Workshop</b></li>
+      <li><b>Coaching</b></li>
+      <li><b>FAQ</b></li>
+    </ol>
+  </aside>
+</div>
+
+<script>
+const H = [
+  {word:"hi!", label:"Start Here", frames:[
+    {h:"Hi, I'm <mark>Dani.</mark>", p:"Confidence coach, podcast host, and the woman who had to come back to herself first.", tip:"Dani to camera, 10 sec. Warm, no script feel."},
+    {h:"This is <mark>The Confidence Rebirth.</mark>", p:"You don't need to become someone new. You need to come back to you.", tip:"Journal photo or the notebook cover."},
+    {h:"Where to <mark>start</mark>", list:["Take the free quiz","Join the free live workshop","Apply for coaching"], tip:"Simple 3 step path. Same order as the highlights."},
+    {h:"Start with the <mark>quiz.</mark>", p:"2 minutes. Find your Confidence Type.", link:"theconfidencerebirth.com", tip:"Link sticker on the last frame, always."}
+  ]},
+  {word:"quiz", label:"Quiz", frames:[
+    {h:"Which <mark>Confidence Type</mark> are you?", p:"People Pleaser, Fixer, Overthinker, Hider, Imposter or Main Character.", tip:"Hook frame. Poll sticker works well here."},
+    {h:"Here's what you <mark>get</mark>", p:"Your type, a quick win you can use today, and the method made for you.", tip:"Screen record of the quiz on a phone."},
+    {h:"", p:"\"I got the Overthinker Confidence Type and felt so seen.\"", tip:"Repost a follower's result story (with permission)."},
+    {h:"Take it <mark>free.</mark>", p:"", link:"Take the quiz", tip:"Link sticker to the quiz page."}
+  ]},
+  {word:"wins", label:"Results", frames:[
+    {h:"Real women. <mark>Real rebirths.</mark>", p:"", tip:"Title card."},
+    {h:"", p:"\"I finally said no without feeling guilty for a week.\"", tip:"Screenshot of a DM or voice note transcript. Blur surnames."},
+    {h:"", p:"Before 3/10 → After 8/10", tip:"Use the before and after confidence score from the workbook."},
+    {h:"", p:"\"Dani's workshop changed how I walk into a room.\"", tip:"Workshop reaction after 5 Dec. Refresh this monthly."},
+    {h:"You're <mark>next.</mark>", p:"", link:"Apply now", tip:"End on the apply link."}
+  ]},
+  {word:"find yours", sm:true, label:"Methods", changed:true, frames:[
+    {h:"5 methods. <mark>Which one is you?</mark>", p:"Each one takes you through Dani's 5 pillars.", tip:"Replaces the \"5\" cover, which means nothing to a cold visitor."},
+    {h:"The Head to Toe <mark>Method</mark>", p:"For you if you pick yourself apart in the mirror.", tip:"One frame per method. \"For you if...\" format."},
+    {h:"The Go Getter <mark>Method</mark>", p:"For you if you shrink at work and don't speak up.", tip:"Repeat for Beyond the Mirror, Boundary Boss, Comeback."},
+    {h:"Not sure which? <mark>Take the quiz.</mark>", p:"", link:"Find my method", tip:"Send the undecided back to the quiz."}
+  ]},
+  {word:"live", label:"Workshop", frames:[
+    {h:"A free live call <mark>with Dani</mark>", p:"Once a month, inside the free community.", tip:"No fixed dates here so it stays evergreen."},
+    {h:"What happens <mark>on the call</mark>", list:["Dani speaks to every Confidence Type","Live Q&A","One thing to try that week"], tip:"Clip from the last workshop when you have one."},
+    {h:"Save your <mark>free seat.</mark>", p:"", link:"Join free", tip:"Link to the free Circle community."}
+  ]},
+  {word:"apply", label:"Coaching", added:true, frames:[
+    {h:"Coaching starts <mark>January 2027</mark>", p:"Only for the woman who is ready. Not for everybody.", tip:"The missing highlight. This is the one that sells."},
+    {h:"Group <mark>coaching</mark>", p:"20 women per method. Live with Dani, plus daily tasks and your workbook.", tip:"No prices. Matches the site."},
+    {h:"1:1 <mark>with Dani</mark>", p:"10 weeks. Fully personal. Direct access to Dani through the week.", tip:"Scarcity is real: limited spots."},
+    {h:"Spots are <mark>limited.</mark>", p:"", link:"Apply now", tip:"Link to the application."}
+  ]},
+  {word:"ask", label:"FAQ", added:true, frames:[
+    {h:"Is this <mark>for me?</mark>", p:"If you're tired of shrinking and ready to come back to you, yes.", tip:"One question per frame. Use real DMs you get."},
+    {h:"What if I miss <mark>a live call?</mark>", p:"Every call is recorded and waiting for you.", tip:""},
+    {h:"Group or <mark>1:1?</mark>", p:"Group if you love support and community. 1:1 if you want Dani all to yourself.", tip:""},
+    {h:"Still unsure? <mark>DM us.</mark>", p:"", link:"Message", tip:"Or link to apply."}
+  ]}
+];
+
+const row = document.getElementById('row');
+H.forEach((h,i)=>{
+  const b = document.createElement('button');
+  b.className = 'hl';
+  b.innerHTML = `<div class="circle"><div class="in"><div class="band${h.sm?' sm':''}">${h.word}</div></div></div><span class="lbl">${h.label}</span>`;
+  b.onclick = ()=>open(i);
+  row.appendChild(b);
+});
+
+const story=document.getElementById('story'), frame=document.getElementById('frame'), bars=document.getElementById('bars');
+let cur=0, idx=0, timer;
+
+function open(i){cur=i; idx=0; story.classList.add('open'); render();}
+function close(){story.classList.remove('open'); clearTimeout(timer);}
+function render(){
+  const h=H[cur], f=h.frames[idx];
+  document.getElementById('sTitle').textContent=h.label;
+  bars.innerHTML=h.frames.map((_,j)=>`<i class="${j<idx?'done':''}"><b></b></i>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ const n=bars.children[idx]; if(n) n.classList.add('now'); }));
+  frame.querySelectorAll(':scope > :not(.nav)').forEach(e=>e.remove());
+  let html=`<span class="tag">${h.label} · ${idx+1}/${h.frames.length}</span>`;
+  if(f.h) html+=`<h2>${f.h}</h2>`;
+  if(f.p) html+=`<p>${f.p}</p>`;
+  if(f.list) html+=`<ul>${f.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  if(f.link) html+=`<div class="sticker">🔗 ${f.link}</div>`;
+  if(f.tip) html+=`<div class="tip">Filming note: ${f.tip}</div>`;
+  frame.insertAdjacentHTML('beforeend',html);
+  clearTimeout(timer); timer=setTimeout(next,5000);
+}
+function next(){ const h=H[cur]; if(idx<h.frames.length-1){idx++;render();} else if(cur<H.length-1){cur++;idx=0;render();} else close(); }
+function prev(){ if(idx>0){idx--;} else if(cur>0){cur--;idx=H[cur].frames.length-1;} render(); }
+document.getElementById('next').onclick=next;
+document.getElementById('prev').onclick=prev;
+document.getElementById('close').onclick=close;
+document.addEventListener('keydown',e=>{ if(!story.classList.contains('open'))return;
+  if(e.key==='ArrowRight')next(); if(e.key==='ArrowLeft')prev(); if(e.key==='Escape')close(); });
+</script>
+</body>
+</html>
