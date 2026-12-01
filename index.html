@@ -1376,7 +1376,7 @@ footer h4{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:
     </div>
     <div class="f-bottom">
       <span>© 2026 The Confidence Rebirth. All rights reserved.</span>
-      <nav aria-label="Legal"><a href="#" data-link="privacy">Privacy</a><a href="#" data-link="terms">Terms</a><a href="#" data-link="refunds">Refunds</a></nav>
+      <nav aria-label="Legal"><a href="#" data-link="privacy">Privacy</a><a href="#" data-link="terms">Terms</a><a href="#" data-link="refunds">Refunds</a><a href="#" onclick="window.tcrCookies&&tcrCookies();return false">Cookie settings</a></nav>
     </div>
   </div>
 </footer>
@@ -1649,8 +1649,9 @@ const NEXT_WORKSHOP = "2026-12-05T15:00:00Z";
 const intl=v=>{ let d=String(v||"").trim(); const plus=/^\+/.test(d)||/^00/.test(d.replace(/\D/g,"")); d=d.replace(/\D/g,"");
   if(/^00/.test(d)) d=d.slice(2); else if(!plus&&/^0/.test(d)) d="44"+d.slice(1); return d?"+"+d:""; };
 const PAY = {
-  masterclass: { full:"", plan:"" },          // Stripe payment links
-  one: { deposit:"", full:"" },               // Stripe payment links
+  // Circle paywall checkout links (full price and payment plan both live inside each checkout)
+  group: { headtoe:"", gogetter:"", beyond:"", boundary:"", comeback:"" },  // 20 woman group, one per method
+  one: "",                                                                  // 1:1 with Dani
   call: "https://calendly.com/theconfidencerebirth/15min",                                    // Calendly link for questions
   hook: "https://script.google.com/macros/s/AKfycbxDEqdLdq58AbcR_T4xWSi87eAM8qYzK57TpJ39rxHWa_yIdoE49zC7KVcAFndfSUwefA/exec"   // Google Sheet web app URL (Apps Script) that logs each application
 };
@@ -1664,7 +1665,9 @@ const PAY = {
   let A={}, steps=[];
   const dm=r=>"https://ig.me/m/theconfidencerebirth?ref="+r;
   const ref=()=>(A.method+"__"+(A.phone||"").replace(/\D/g,"")).slice(0,190);
-  const pay=(u,r)=>u?u+(u.includes("?")?"&":"?")+"client_reference_id="+encodeURIComponent(ref())+"&prefilled_email="+encodeURIComponent(A.email||""):dm(r);
+  const pay=()=>{ const u=A.offer==="one"?PAY.one:PAY.group[A.method]; return u||dm((A.offer==="one"?"one_":"group_")+A.method); };
+  const std=(m,g,d)=>{ try{ window.tcrStd&&tcrStd(m,g,d); }catch(e){} };
+  const val=()=>({value:A.offer==="one"?8888:3333,currency:"USD",content_name:(OFF[A.offer]||{}).name,content_category:MS[A.method]});
   const call=()=>PAY.call?PAY.call+(PAY.call.includes("?")?"&":"?")+"name="+encodeURIComponent(A.name||"")+"&email="+encodeURIComponent(A.email||""):dm("call_"+A.offer);
   const ext=u=>/^https/.test(u)?' target="_blank" rel="noopener"':"";
 
@@ -1702,24 +1705,22 @@ const PAY = {
     if(A.invest==="no"){ track("ApplyNotReady",log);
       h=`<span class="tier">Thank you, ${esc(A.name.split(/\s+/)[0])}</span><h3>Coaching might be the next step, not this one</h3><p>Start where it feels right. Come to the free workshop with Dani, or join the course waitlist for the $788 founding price (normally $888) and first access.</p>
       <a class="btn" href="#free" data-close>Join the free workshop</a><div class="alt"><a href="#waitlist-${A.method}">Join the course waitlist</a></div>`;
-    } else if(A.invest==="talk"||A.commit==="maybe"){ track("ApplyCallFirst",log);
+    } else if(A.invest==="talk"||A.commit==="maybe"){ track("ApplyCallFirst",log); std("SubmitApplication","generate_lead",val());
       h=`<span class="tier">You're a fit, ${esc(A.name.split(/\s+/)[0])}</span><h3>Let's talk it through</h3><p>${esc(O.name)}, ${esc(m)}. Book a relaxed 15 minute call and get your questions answered before 5 January 2027.</p>
-      <a class="btn" href="${call()}"${ext(call())} data-t="BookCall">Book my call</a><div class="alt"><a href="${one?pay(PAY.one.deposit,"one_deposit"):pay(PAY.masterclass.full,"masterclass_full")}"${ext("https")} data-t="InitiateCheckout">Ready now? Secure my spot</a></div>`;
-    } else { track("ApplyQualified",log);
-      const main=one?[pay(PAY.one.deposit,"one_deposit"),"Hold my spot with a deposit"]:A.invest==="plan"?[pay(PAY.masterclass.plan,"masterclass_plan"),"Secure my spot with a payment plan"]:[pay(PAY.masterclass.full,"masterclass_full"),"Secure my spot"];
-      const alt=one?[pay(PAY.one.full,"one_full"),`Pay in full, ${O.price}`]:A.invest==="plan"?[pay(PAY.masterclass.full,"masterclass_full"),`Pay in full instead, ${O.price}`]:[pay(PAY.masterclass.plan,"masterclass_plan"),"Use a payment plan instead"];
-      h=`<span class="tier">You're in, ${esc(A.name.split(/\s+/)[0])}</span><h3>Your spot is open</h3><span class="price">${esc(O.price)}<small>${one?"A deposit holds your spot, the rest can go on a payment plan.":"Payment plans available."}</small></span>
+      <a class="btn" href="${call()}"${ext(call())} data-t="BookCall">Book my call</a><div class="alt"><a href="${pay()}"${ext(pay())} data-t="InitiateCheckout">Ready now? Secure my spot</a></div>`;
+    } else { track("ApplyQualified",log); std("SubmitApplication","generate_lead",val());
+      h=`<span class="tier">You're in, ${esc(A.name.split(/\s+/)[0])}</span><h3>Your spot is open</h3><span class="price">${esc(O.price)}<small>Pay in full or choose a payment plan at checkout.</small></span>
       <p>${esc(O.name)}, ${esc(m)}. Coaching starts 5 January 2027. Secure your spot now and you'll get your welcome and first steps straight away.</p>
       <div class="cap"><b>Only ${one?"10":"20"} spots.</b> When ${one?"they're gone":"this group is full"}, the next one doesn't open until next season.</div>
-      <a class="btn" href="${main[0]}" target="_blank" rel="noopener" data-t="InitiateCheckout">${main[1]}</a>
-      <div class="alt"><a href="${alt[0]}" target="_blank" rel="noopener" data-t="InitiateCheckout">${alt[1]}</a><a href="${call()}"${ext(call())} data-t="BookCall">I have a few questions first</a></div>`;
+      <a class="btn" href="${pay()}"${ext(pay())} data-t="InitiateCheckout">Secure my spot</a>
+      <div class="alt"><a href="${call()}"${ext(call())} data-t="BookCall">I have a few questions first</a></div>`;
     }
     body.innerHTML=`<div class="q-result ap-res" id="ap-h">${h}</div>`; const b=body.querySelector(".btn"); b&&b.focus();
   }
   body.addEventListener("click",e=>{ const o=e.target.closest(".q-opt"), b=e.target.closest("[data-back]"), t=e.target.closest("[data-t]"), c=e.target.closest("[data-close]");
     if(o){ document.querySelectorAll("#ap-body .q-opt").forEach(x=>x.classList.toggle("picked",x===o)); setTimeout(()=>{ A[o.dataset.k]=o.dataset.v; render(); },reduce?0:220); }
     else if(b){ const i=steps.findIndex(s=>s.k==="details"?!A.done:!(s.k in A)); const p=steps[(i<0?steps.length:i)-1]; if(p){ if(p.k==="details") delete A.done; else delete A[p.k]; } render(); }
-    else if(t) track(t.dataset.t,{offer:A.offer,method:A.method});
+    else if(t){ if(t.dataset.t==="InitiateCheckout") std("InitiateCheckout","begin_checkout",val()); else track(t.dataset.t,{offer:A.offer,method:A.method}); }
     else if(c) dlg.close();
   });
   body.addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, v=k=>f.elements.namedItem(k), err=(m,el)=>{ document.getElementById("ap-err").textContent=m; el.focus(); };
@@ -1777,7 +1778,7 @@ document.addEventListener("change",e=>{ const c=e.target; if(c.name!=="consent"|
     const help=v("help").value.trim(), at=new Date().toISOString();
     Object.assign(W,{name:n,email:em,phone:ph,ig:g});
     send({type:"waitlist",method:W.method,name:n,email:em,phone:ph,ig:g,consent:"yes",at},help?{type:"waitlist_note",method:W.method,name:n,email:em,phone:ph,note:help,at}:null);
-    track("WaitlistJoin",{method:W.method}); done(); });
+    track("WaitlistJoin",{method:W.method}); try{ window.tcrStd&&tcrStd("Lead","generate_lead",{content_name:"Course waitlist",content_category:W.method}); }catch(_){} done(); });
   body.addEventListener("click",e=>{ const t=e.target.closest("[data-wl-t]"), a=e.target.closest("[data-wl-apply]");
     if(t) track(t.dataset.wlT,{method:W.method});
     if(a) dlg.close(); });  // the apply handler then opens the application
