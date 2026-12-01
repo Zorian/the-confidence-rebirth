@@ -338,7 +338,7 @@ function render(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ const n=bars.children[idx]; if(n){ n.querySelector('b').style.transitionDuration=(f.dur||5)+'s'; n.classList.add('now'); } }));
   frame.querySelectorAll(':scope > :not(.nav)').forEach(e=>e.remove());
   frame.classList.toggle('vid',!!f.video);
-  if(f.video){ frame.insertAdjacentHTML('beforeend',`<video class="fvid" src="${f.video}" playsinline autoplay></video>${f.tip?`<div class="tip vtip">Filming note: ${f.tip}</div>`:''}`);
+  if(f.video){ frame.insertAdjacentHTML('beforeend',`<video class="fvid" src="${f.video}" playsinline autoplay></video>`);
     const v=frame.querySelector('video'); v.play().catch(()=>{v.muted=true;v.play();}); v.onended=next; clearTimeout(timer); return; }
   let html=`<span class="tag">${h.label} · ${idx+1}/${h.frames.length}</span>`;
   frame.style.setProperty('--mk', f.m?MI[f.m].c:'var(--hi)');
