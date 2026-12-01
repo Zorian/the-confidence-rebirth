@@ -225,10 +225,10 @@ const H = [
     {h:"Where to <mark>start</mark>", list:["Take the free quiz","Join the free live workshop","Apply for coaching"], tip:"Text on the journal page."}
   ]},
   {word:"quiz", label:"Quiz", frames:[
-    {h:"Which <mark>Confidence Type</mark> are you?", p:"People Pleaser, Fixer, Overthinker, Hider, Imposter or Main Character.", tip:"Hook frame. Poll sticker works well here."},
-    {h:"Here's what you <mark>get</mark>", p:"Your type, a quick win you can use today, and the method made for you.", tip:"Screen record of the quiz on a phone."},
-    {h:"", p:"\"I got the Overthinker Confidence Type and felt so seen.\"", tip:"Repost a follower's result story (with permission)."},
-    {h:"Take it <mark>free.</mark>", p:"", link:"Take the quiz", tip:"Link sticker to the quiz page."}
+    {h:"Why do you <mark>hold yourself back?</mark>", p:"There's a reason. Take the quiz and find your Confidence Type.", tip:"Hook. Text on the journal page."},
+    {h:"In a few minutes, <mark>you'll know</mark>", p:"Why you hold back, one thing to do about it today, and which of Dani's methods fits you.", tip:"Optional: screen recording of the quiz underneath."},
+    {h:"The 6 <mark>Confidence Types</mark>", list:["People Pleaser","Fixer","Overthinker","Hider","Imposter","Main Character"], p:"Which one sounds like you?", tip:"Swap for a real follower's result repost once they come in."},
+    {h:"Stop guessing. <mark>Start knowing.</mark>", p:"Take the free quiz and find out what's been holding you back.", link:"FIND MY TYPE", tip:"Link sticker to the quiz page."}
   ]},
   {word:"wins", label:"Results", frames:[
     {h:"Real women. <mark>Real rebirths.</mark>", p:"", tip:"Title card."},
@@ -342,8 +342,8 @@ function render(){
   if(f.m) html+=`<div class="mdoodle" style="background:${MI[f.m].c}">${mIcon(f.m,64)}</div>`;
   if(f.all) html+=`<div class="mall">${Object.keys(MI).map(k=>`<span style="background:${MI[k].c}">${mIcon(k,34)}</span>`).join('')}</div>`;
   if(f.h) html+=`<h2>${f.h}</h2>`;
-  if(f.p) html+=`<p>${f.p}</p>`;
   if(f.list) html+=`<ul>${f.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  if(f.p) html+=`<p>${f.p}</p>`;
   if(f.link) html+=`<div class="sticker">🔗 ${f.link}</div>`;
   if(f.tip) html+=`<div class="tip">Filming note: ${f.tip}</div>`;
   frame.insertAdjacentHTML('beforeend',html);
