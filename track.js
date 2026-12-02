@@ -2,6 +2,7 @@
 // Nothing loads until the visitor taps "Accept" on the cookie note (UK/EU consent).
 const META_PIXEL_ID = "28770727929290023"; // Meta Events Manager > Data sources > Pixel ID
 const GA_ID = "G-78HBX3FRHW";       // Google Analytics 4 measurement ID, e.g. G-XXXXXXX
+const SHOW_COOKIE_NOTE = false;      // Cookie pop up switched off for now. Set to true to bring it back.
 (function(){
   const KEY = "tcr-consent";
   const get = () => { try { return localStorage.getItem(KEY); } catch(e) { return null; } };
@@ -72,5 +73,10 @@ const GA_ID = "G-78HBX3FRHW";       // Google Analytics 4 measurement ID, e.g. G
 
   const c = get();
   if (c === 'yes') load();
-  else if (c !== 'no') { if (document.body) ask(); else addEventListener('DOMContentLoaded', ask); }
+  else if (SHOW_COOKIE_NOTE && c !== 'no') { if (document.body) ask(); else addEventListener('DOMContentLoaded', ask); }
+  // While the pop up is off, hide the footer "Cookie settings" link too.
+  if (!SHOW_COOKIE_NOTE) {
+    const hide = () => document.querySelectorAll('a[onclick*="tcrCookies"]').forEach(a => a.style.display = 'none');
+    document.readyState === 'loading' ? addEventListener('DOMContentLoaded', hide) : hide();
+  }
 })();
