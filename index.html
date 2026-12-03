@@ -268,6 +268,10 @@ p{margin:0}
 .ap-res .btn{width:100%}
 .ap-res .alt{display:grid;gap:8px;width:100%;margin-top:2px}
 .ap-res .alt a{font-weight:600;font-size:15px;text-underline-offset:4px;text-align:center;padding:6px 0}
+.ap-res .igw{position:relative;width:100%;margin-top:6px}
+.ap-res .igw .btn{width:100%}
+.ap-res .igw svg{width:18px;height:18px;flex:none}
+.ap-res .igw .qk{position:absolute;top:-11px;right:18px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;pointer-events:none}
 .wl-tag{font-size:14px;font-weight:600;color:var(--ink-2)}
 .wl h3{font-family:var(--serif,inherit);font-weight:400;font-size:clamp(30px,6vw,40px);line-height:1.05;margin:2px 0 4px}
 .wl .lock{background:var(--butter,var(--yellow));padding:1px 4px;border-radius:3px;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -1697,6 +1701,12 @@ const PAY = {
     body.innerHTML=`<p class="q-label" id="ap-h">${esc(q)}</p>${s.sub?`<p class="ap-sub">${esc(s.sub)}</p>`:""}`+s.o.map(([v,t,sm])=>`<button class="q-opt${A[s.k]===v?" picked":""}" type="button" data-k="${s.k}" data-v="${v}">${esc(t)}${sm?`<small>${esc(sm)}</small>`:""}</button>`).join("")+back;
     const f=body.querySelector(".q-opt.picked")||body.querySelector(".q-opt"); f&&f.focus();
   }
+  // questions: Instagram DM is the main route, a call is the backup
+  const IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+  function ask(){ const O=OFF[A.offer], m=MS[A.method], ig=dm("questions_"+A.offer+"_"+A.method);
+    return `<span class="tier">You're a fit, ${esc(A.name.split(/\s+/)[0])}</span><h3>Let's talk it through</h3><p>${esc(O.name)}, ${esc(m)}. Send us your questions on Instagram and we'll help you decide before 5 January 2027.</p>
+      <div class="igw"><a class="btn" href="${ig}" target="_blank" rel="noopener" data-t="MessageIG">${IG} Message us on Instagram</a><span class="qk">Quickest</span></div>
+      <div class="alt"><a href="${call()}"${ext(call())} data-t="BookCall">Prefer to talk? Book a 15 minute call</a><a href="${pay()}"${ext(pay())} data-t="InitiateCheckout">Ready now? Secure my spot</a></div>`; }
   function result(){ const O=OFF[A.offer], m=MS[A.method], one=A.offer==="one";
     const log={offer:A.offer,method:A.method,commit:A.commit,invest:A.invest,name:A.name,email:A.email,phone:A.phone,ig:A.ig,consent:"yes",at:new Date().toISOString()};
     log.result=A.invest==="no"?"not ready":(A.invest==="talk"||A.commit==="maybe")?"call first":"pay now";
@@ -1707,14 +1717,13 @@ const PAY = {
       h=`<span class="tier">Thank you, ${esc(A.name.split(/\s+/)[0])}</span><h3>Coaching might be the next step, not this one</h3><p>Start where it feels right. Come to the free workshop with Dani, or join the course waitlist for the $788 founding price (normally $888) and first access.</p>
       <a class="btn" href="#free" data-close>Join the free workshop</a><div class="alt"><a href="#waitlist-${A.method}">Join the course waitlist</a></div>`;
     } else if(A.invest==="talk"||A.commit==="maybe"){ track("ApplyCallFirst",log); std("SubmitApplication","generate_lead",val());
-      h=`<span class="tier">You're a fit, ${esc(A.name.split(/\s+/)[0])}</span><h3>Let's talk it through</h3><p>${esc(O.name)}, ${esc(m)}. Book a relaxed 15 minute call and get your questions answered before 5 January 2027.</p>
-      <a class="btn" href="${call()}"${ext(call())} data-t="BookCall">Book my call</a><div class="alt"><a href="${pay()}"${ext(pay())} data-t="InitiateCheckout">Ready now? Secure my spot</a></div>`;
+      h=ask();
     } else { track("ApplyQualified",log); std("SubmitApplication","generate_lead",val());
       h=`<span class="tier">You're in, ${esc(A.name.split(/\s+/)[0])}</span><h3>Your spot is open</h3><span class="price">${esc(O.price)}<small>Pay in full or choose a payment plan at checkout.</small></span>
       <p>${esc(O.name)}, ${esc(m)}. Coaching starts 5 January 2027. Secure your spot now and you'll get your welcome and first steps straight away.</p>
       <div class="cap"><b>Only ${one?"10":"20"} spots.</b> When ${one?"they're gone":"this group is full"}, the next one doesn't open until next season.</div>
       <a class="btn" href="${pay()}"${ext(pay())} data-t="InitiateCheckout">Secure my spot</a>
-      <div class="alt">${one&&PAY.oneDeposit?`<a href="${PAY.oneDeposit}" target="_blank" rel="noopener" data-t="InitiateCheckout">Hold my spot with a $1,000 deposit</a>`:""}<a href="${call()}"${ext(call())} data-t="BookCall">I have a few questions first</a></div>`;
+      <div class="alt">${one&&PAY.oneDeposit?`<a href="${PAY.oneDeposit}" target="_blank" rel="noopener" data-t="InitiateCheckout">Hold my spot with a $1,000 deposit</a>`:""}<a href="#" data-ask>I have a few questions first</a></div>`;
     }
     body.innerHTML=`<div class="q-result ap-res" id="ap-h">${h}</div>`; const b=body.querySelector(".btn"); b&&b.focus();
   }
@@ -1723,6 +1732,7 @@ const PAY = {
     else if(b){ const i=steps.findIndex(s=>s.k==="details"?!A.done:!(s.k in A)); const p=steps[(i<0?steps.length:i)-1]; if(p){ if(p.k==="details") delete A.done; else delete A[p.k]; } render(); }
     else if(t){ if(t.dataset.t==="InitiateCheckout") std("InitiateCheckout","begin_checkout",val()); else track(t.dataset.t,{offer:A.offer,method:A.method}); }
     else if(c) dlg.close();
+    if(e.target.closest("[data-ask]")){ e.preventDefault(); track("AskQuestions",{offer:A.offer,method:A.method}); body.innerHTML=`<div class="q-result ap-res" id="ap-h">${ask()}</div>`; const b=body.querySelector(".btn"); b&&b.focus(); }
   });
   body.addEventListener("submit",e=>{ e.preventDefault(); const f=e.target, v=k=>f.elements.namedItem(k), err=(m,el)=>{ document.getElementById("ap-err").textContent=m; el.focus(); };
     const n=v("name").value.trim(), em=v("email").value.trim(), ph=intl(v("phone").value), g=v("ig").value.trim().replace(/^@+/,"");
