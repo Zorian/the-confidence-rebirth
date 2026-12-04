@@ -313,12 +313,12 @@ h3{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:0}
 .g-err{color:var(--pen);font:600 14px/1.4 var(--body);min-height:1.4em;margin:0}
 .g-form .btn{width:100%;min-height:58px}
 .g-skip{justify-self:center;font-size:11px;color:#B3ACA6;text-decoration-color:rgba(179,172,166,.4);margin-top:14px}
-.locked{display:grid;gap:14px;justify-items:start;padding:26px 22px;background:var(--card);border:1.5px dashed rgba(43,38,35,.35);border-radius:6px;max-width:520px}
-.locked .note{transform:rotate(-2deg);transform-origin:left;font-size:22px}
-.locked h2{font-size:clamp(30px,7vw,44px);max-width:16ch}
-.locked ul{margin:0;padding-left:20px;display:grid;gap:6px;font:500 16px/1.45 var(--body)}
-.locked .btn{width:100%}
-.locked small{color:var(--muted);font-size:13px}
+.lockcard{display:grid;gap:14px;justify-items:start;padding:26px 22px;background:var(--card);border:1.5px dashed rgba(43,38,35,.35);border-radius:6px;max-width:520px}
+.lockcard .note{transform:rotate(-2deg);transform-origin:left;font-size:22px}
+.lockcard h2{font-size:clamp(30px,7vw,44px);max-width:16ch}
+.lockcard ul{margin:0;padding-left:20px;display:grid;gap:6px;font:500 16px/1.45 var(--body)}
+.lockcard .btn{width:100%}
+.lockcard small{color:var(--muted);font-size:13px}
 #g-h:focus{outline:none}
 .m-promise{color:#4A433E}
 .m-acts .btn.line{color:var(--ink);border-color:var(--ink);background:transparent}
@@ -416,7 +416,7 @@ h3{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:0}
     </div>
 
     <!-- teaser: shown only to people who skipped the details page -->
-    <section class="locked" id="locked" hidden aria-labelledby="lk-title">
+    <section class="lockcard" id="locked" hidden aria-labelledby="lk-title">
       <span class="note">your full result is waiting</span>
       <h2 id="lk-title">Unlock the rest of your result</h2>
       <ul>
