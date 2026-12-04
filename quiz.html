@@ -312,7 +312,13 @@ h3{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:0}
 .g-tick a{color:var(--ink)}
 .g-err{color:var(--pen);font:600 14px/1.4 var(--body);min-height:1.4em;margin:0}
 .g-form .btn{width:100%;min-height:58px}
-.g-skip{justify-self:center;font-size:14px}
+.g-skip{justify-self:center;font-size:11px;color:#B3ACA6;text-decoration-color:rgba(179,172,166,.4);margin-top:14px}
+.locked{display:grid;gap:14px;justify-items:start;padding:26px 22px;background:var(--card);border:1.5px dashed rgba(43,38,35,.35);border-radius:6px;max-width:520px}
+.locked .note{transform:rotate(-2deg);transform-origin:left;font-size:22px}
+.locked h2{font-size:clamp(30px,7vw,44px);max-width:16ch}
+.locked ul{margin:0;padding-left:20px;display:grid;gap:6px;font:500 16px/1.45 var(--body)}
+.locked .btn{width:100%}
+.locked small{color:var(--muted);font-size:13px}
 #g-h:focus{outline:none}
 .m-promise{color:#4A433E}
 .m-acts .btn.line{color:var(--ink);border-color:var(--ink);background:transparent}
@@ -390,7 +396,7 @@ h3{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:0}
   <main class="screen gate" id="s-gate" hidden>
     <span class="note">your result is ready</span>
     <h1 id="g-h" tabindex="-1">Where should we send it?</h1>
-    <p class="lede">You'll see it straight away. We'll also email you a copy with Dani's video for your type and your seat for her free live call.</p>
+    <p class="lede">Your full result includes Dani's video for your type, your personal plan and a seat at her free live call. We'll email you a copy too.</p>
     <form class="g-form" id="g-form" novalidate>
       <label class="g-f">Full name<input name="name" autocomplete="name" required></label>
       <label class="g-f">Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
@@ -398,7 +404,7 @@ h3{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:0}
       <label class="g-tick"><input name="consent" type="checkbox"><span>I'm happy for The Confidence Rebirth to reach out to me via the marketing channels given above. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
       <p class="g-err" id="g-err" aria-live="polite"></p>
       <button class="btn" type="submit">Show my result</button>
-      <button class="link g-skip" id="g-skip" type="button">Just show me my result</button>
+      <button class="link g-skip" id="g-skip" type="button">No thanks, just show my type</button>
     </form>
   </main>
   <!-- result -->
@@ -408,6 +414,20 @@ h3{font-family:var(--head);font-weight:600;text-transform:none;letter-spacing:0}
       <h1 class="r-name" id="r-name" tabindex="-1"></h1>
       <p class="r-hook" id="r-hook"></p>
     </div>
+
+    <!-- teaser: shown only to people who skipped the details page -->
+    <section class="locked" id="locked" hidden aria-labelledby="lk-title">
+      <span class="note">your full result is waiting</span>
+      <h2 id="lk-title">Unlock the rest of your result</h2>
+      <ul>
+        <li id="lk-video">Dani's video message for your type</li>
+        <li>What your type looks like day to day</li>
+        <li>Your personal step by step plan</li>
+        <li>Your confidence mix and a win to try today</li>
+      </ul>
+      <button class="btn" id="unlock" type="button">Unlock my full result</button>
+      <small>Free. Takes 20 seconds.</small>
+    </section>
 
     <div class="video" id="video">
       <div class="inner">
@@ -750,7 +770,7 @@ function finish(){
 // WhatsApp numbers always saved as +country code: "07…" is read as UK, "00…" becomes "+"
 const intl = v => { let d = String(v || "").trim(); const plus = /^\+/.test(d) || /^00/.test(d.replace(/\D/g, "")); d = d.replace(/\D/g, "");
   if(/^00/.test(d)) d = d.slice(2); else if(!plus && /^0/.test(d)) d = "44" + d.slice(1); return d ? "+" + d : ""; };
-let gave = false, pending = null;
+let gave = false, unlocked = false, pending = null;
 function gate(r, focus, struggles){
   pending = [r, focus, struggles];
   $("g-err").textContent = "";
@@ -775,12 +795,19 @@ $("g-form").addEventListener("submit", e => {
     at:new Date().toISOString() });
   track("QuizLead", { confidence_type: T.name });
   try{ window.fbq && fbq("track", "Lead", { content_name:"Quiz", content_category:T.name }); }catch(_){}
-  gave = true; reveal(...pending);
+  gave = true; unlocked = true; reveal(...pending);
 });
 $("g-skip").addEventListener("click", () => { track("QuizGateSkip", { confidence_type: TYPES[pending[0].type].name }); gave = true; reveal(...pending); });
+$("unlock").addEventListener("click", () => { track("QuizUnlockClick", { confidence_type: TYPES[pending[0].type].name }); gate(...pending); });
 
 function reveal(r, focus, struggles){
   const T = TYPES[r.type];
+  pending = [r, focus, struggles];
+  const teaser = !unlocked;
+  $("locked").hidden = !teaser;
+  $("lk-video").textContent = "Dani's video message for " + T.short;
+  $("video").hidden = teaser;
+  [".r-desc", ".shows", ".plan", ".sticky", ".mix"].forEach(sel => { const el = document.querySelector("#s-result " + sel); if(el) (sel === ".mix" ? el.parentElement : el).hidden = teaser; });
   $("r-name").classList.toggle("long", T.name.length > 11);
   $("r-name").innerHTML = '<span class="the"></span><span class="hl swipe"></span>';
   $("r-name").firstChild.textContent = T.the;
@@ -801,7 +828,7 @@ function reveal(r, focus, struggles){
     steps.appendChild(li);
   });
   const n = steps.children.length;
-  $("plan-title").closest(".plan").hidden = !n;
+  $("plan-title").closest(".plan").hidden = !n || teaser;
   $("plan-title").textContent = n > 1 ? "Your " + n + " step plan" : "Your first step";
   $("v-note").textContent = "Dani's message for " + T.short;
 
