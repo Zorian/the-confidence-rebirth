@@ -1692,7 +1692,7 @@ const PAY = {
       <label class="ap-f">Full name<input name="name" autocomplete="name" required value="${esc(A.name||"")}"></label>
       <label class="ap-f">Email<input name="email" type="email" autocomplete="email" autocapitalize="none" required value="${esc(A.email||"")}"></label>
       <label class="ap-f">Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required value="${esc(A.phone||"")}"></label>
-      <label class="ap-f"><span>Instagram handle <span class="ap-opt">(so we can DM you)</span></span><input name="ig" autocomplete="off" autocapitalize="none" placeholder="@yourname" required value="${esc(A.ig||"")}"></label>
+      <label class="ap-f"><span>Instagram handle <span class="ap-opt">(so we can DM you if needed)</span></span><input name="ig" autocomplete="off" autocapitalize="none" placeholder="@yourname" required value="${esc(A.ig||"")}"></label>
       <label class="ap-f"><span>What's the one thing you want help with? <span class="ap-opt">(optional)</span></span><textarea name="help" maxlength="500" rows="3" placeholder="Dani reads every answer">${esc(A.help||"")}</textarea></label>
       <label class="ap-tick"><input name="consent" type="checkbox"${A.consent?" checked":""}><span>I'm happy for The Confidence Rebirth to reach out to me via the marketing channels given above. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
       <p class="ap-err" id="ap-err"></p><button class="btn dark" type="submit"${A.consent?"":" disabled"}>See my result</button>${back}</form>`;
@@ -1739,7 +1739,7 @@ const PAY = {
     if(n.split(/\s+/).length<2) return err("Add your full name.",v("name"));
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return err("Add an email address we can reach you on.",v("email"));
     if(ph.replace(/\D/g,"").length<8) return err("Add your phone number, with your country code.",v("phone"));
-    if(!/^[A-Za-z0-9._]{2,30}$/.test(g)) return err("Add your Instagram handle, so we can DM you.",v("ig"));
+    if(!/^[A-Za-z0-9._]{2,30}$/.test(g)) return err("Add your Instagram handle, so we can DM you if needed.",v("ig"));
     if(!v("consent").checked) return err("Tick the box so we can reach out to you.",v("consent"));
     Object.assign(A,{name:n,email:em,phone:ph,ig:g,help:v("help").value.trim(),consent:1,done:1}); render(); });
   document.getElementById("ap-x").addEventListener("click",()=>dlg.close());
