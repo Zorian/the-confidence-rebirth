@@ -3,7 +3,7 @@
 const META_PIXEL_ID = "28770727929290023"; // Meta Events Manager > Data sources > Pixel ID
 const GA_ID = "G-78HBX3FRHW";       // Google Analytics 4 measurement ID, e.g. G-XXXXXXX
 const SHOW_COOKIE_NOTE = true;       // Cookie strip on. Set to false to hide it.
-const CAPI_HOOK = ""; // Conversions API relay (Apps Script /exec URL). Empty = off. Turn on only once the Apps Script has the capi() code.
+const CAPI_HOOK = "https://script.google.com/macros/s/AKfycbxDEqdLdq58AbcR_T4xWSi87eAM8qYzK57TpJ39rxHWa_yIdoE49zC7KVcAFndfSUwefA/exec"; // Conversions API relay (Apps Script /exec URL). Empty = off. Turn on only once the Apps Script has the capi() code.
 (function(){
   const KEY = "tcr-consent";
   const get = () => { try { return localStorage.getItem(KEY); } catch(e) { return null; } };
