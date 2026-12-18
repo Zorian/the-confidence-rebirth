@@ -1708,6 +1708,7 @@ const PAY = {
       <div class="igw"><a class="btn" href="${ig}" target="_blank" rel="noopener" data-t="MessageIG">${IG} Message us on Instagram</a><span class="qk">Quickest</span></div>
       <div class="alt"><a href="${call()}"${ext(call())} data-t="BookCall">Prefer to talk? Book a 15 minute call</a><a href="${pay()}"${ext(pay())} data-t="InitiateCheckout">Ready now? Secure my spot</a></div>`; }
   function result(){ const O=OFF[A.offer], m=MS[A.method], one=A.offer==="one";
+    try{ window.tcrSetUser&&tcrSetUser({email:A.email,phone:A.phone,name:A.name}); }catch(_){}
     const log={offer:A.offer,method:A.method,commit:A.commit,invest:A.invest,name:A.name,email:A.email,phone:A.phone,ig:A.ig,consent:"yes",at:new Date().toISOString()};
     log.result=A.invest==="no"?"not ready":(A.invest==="talk"||A.commit==="maybe")?"call first":"pay now";
     if(PAY.hook&&!A.sent){ A.sent=1; const post=d=>fetch(PAY.hook,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)});
@@ -1790,7 +1791,7 @@ document.addEventListener("change",e=>{ const c=e.target; if(c.name!=="consent"|
     const help=v("help").value.trim(), at=new Date().toISOString();
     Object.assign(W,{name:n,email:em,phone:ph,ig:g});
     send({type:"waitlist",method:W.method,name:n,email:em,phone:ph,ig:g,consent:"yes",at},help?{type:"waitlist_note",method:W.method,name:n,email:em,phone:ph,note:help,at}:null);
-    track("WaitlistJoin",{method:W.method}); try{ window.tcrStd&&tcrStd("Lead","generate_lead",{content_name:"Course waitlist",content_category:W.method}); }catch(_){} done(); });
+    track("WaitlistJoin",{method:W.method}); try{ window.tcrSetUser&&tcrSetUser({email:em,phone:ph,name:n}); window.tcrStd&&tcrStd("Lead","generate_lead",{content_name:"Course waitlist",content_category:W.method}); }catch(_){} done(); });
   body.addEventListener("click",e=>{ const t=e.target.closest("[data-wl-t]"), a=e.target.closest("[data-wl-apply]");
     if(t) track(t.dataset.wlT,{method:W.method});
     if(a) dlg.close(); });  // the apply handler then opens the application
