@@ -3,6 +3,7 @@
 const META_PIXEL_ID = "28770727929290023"; // Meta Events Manager > Data sources > Pixel ID
 const GA_ID = "G-78HBX3FRHW";       // Google Analytics 4 measurement ID, e.g. G-XXXXXXX
 const SHOW_COOKIE_NOTE = true;       // Cookie strip on. Set to false to hide it.
+const CAPI_HOOK = ""; // Conversions API relay (Apps Script /exec URL). Empty = off. Turn on only once the Apps Script has the capi() code.
 (function(){
   const KEY = "tcr-consent";
   const get = () => { try { return localStorage.getItem(KEY); } catch(e) { return null; } };
@@ -15,7 +16,7 @@ const SHOW_COOKIE_NOTE = true;       // Cookie strip on. Set to false to hide it
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
       if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
       s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+      fbq('init', META_PIXEL_ID); const pv = eid(); fbq('track', 'PageView', {}, { eventID: pv }); setTimeout(() => capi('PageView', pv, {}), 1500);
     }
     if (GA_ID) {
       const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -29,10 +30,27 @@ const SHOW_COOKIE_NOTE = true;       // Cookie strip on. Set to false to hide it
   // Standard events Meta and Google optimise ads on. Queued until consent, dropped if declined.
   function std(meta, ga, data){
     if (!loaded) { if (get() !== "no") queue.push([meta, ga, data]); return; }
-    try { window.fbq && fbq('track', meta, data || {}); } catch(e) {}
+    const id = eid();
+    try { window.fbq && fbq('track', meta, data || {}, { eventID: id }); } catch(e) {}
+    capi(meta, id, data);
     try { window.gtag && gtag('event', ga, data || {}); } catch(e) {}
   }
   window.tcrStd = std;
+
+  // Conversions API: the same event goes server side through Apps Script, with the same ID so Meta counts it once.
+  // Only runs after the visitor taps Accept, like the pixel.
+  const user = {};
+  window.tcrSetUser = u => { Object.keys(u || {}).forEach(k => { if (u[k]) user[k] = String(u[k]); }); };
+  function eid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function cookie(n){ const m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  function capi(name, id, data){
+    if (!CAPI_HOOK || !META_PIXEL_ID) return;
+    const fbclid = new URLSearchParams(location.search).get('fbclid');
+    const body = { type: 'capi', event_name: name, event_id: id, url: location.href, ua: navigator.userAgent,
+      fbp: cookie('_fbp'), fbc: cookie('_fbc') || (fbclid ? 'fb.1.' + Date.now() + '.' + fbclid : ''),
+      custom_data: data || {}, email: user.email, phone: user.phone, name: user.name };
+    try { fetch(CAPI_HOOK, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }).catch(() => {}); } catch(e) {}
+  }
 
   // Calendly redirects here after a booking (?booked=1): count it and say it worked.
   const qs = new URLSearchParams(location.search);
