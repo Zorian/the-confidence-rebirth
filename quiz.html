@@ -794,7 +794,7 @@ $("g-form").addEventListener("submit", e => {
     workshop: upcoming ? when.toLocaleString("en-GB", { weekday:"long", day:"numeric", month:"long", hour:"numeric", minute:"2-digit", timeZone:"Europe/London", timeZoneName:"short" }) : "",
     at:new Date().toISOString() });
   track("QuizLead", { confidence_type: T.name });
-  try{ window.fbq && fbq("track", "Lead", { content_name:"Quiz", content_category:T.name }); }catch(_){}
+  try{ window.tcrSetUser && tcrSetUser({ email, phone, name }); window.tcrStd && tcrStd("Lead", "generate_lead", { content_name:"Quiz", content_category:T.name }); }catch(_){}
   gave = true; unlocked = true; reveal(...pending);
 });
 $("g-skip").addEventListener("click", () => { track("QuizGateSkip", { confidence_type: TYPES[pending[0].type].name }); gave = true; reveal(...pending); });
