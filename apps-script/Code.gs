@@ -18,6 +18,7 @@ const RANK = { "Quiz": 1, "Waitlist": 2, "Free member": 3, "Applied": 4, "Call b
 const METHODS = { headtoe: "Head to Toe", beyond: "Beyond the Mirror", gogetter: "Go Getter", boundary: "Boundary Boss", comeback: "Comeback" };
 
 function doPost(e) {
+  try { const c = JSON.parse(e.postData.contents || "{}"); if (c.type === "capi") { capi(c); return out({ ok: true }); } } catch (err) {}
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -166,4 +167,31 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 function test() {
   save({ type: "waitlist", method: "boundary", name: "Test", phone: "+44 7700 900000", ig: "test", consent: "yes" });
   save({ type: "waitlist_note", method: "boundary", phone: "+44 7700 900000", note: "Saying no at work" });
+}
+
+// Meta Conversions API. The site sends each event here after the visitor accepts cookies; this forwards it to Meta.
+// Setup: Project Settings > Script properties > add META_CAPI_TOKEN (from Events Manager > your pixel > Settings > Generate access token).
+// Optional: META_TEST_CODE (from Events Manager > Test events) while checking it works. Delete it after.
+const META_PIXEL_ID = "28770727929290023";
+function capi(d) {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty("META_CAPI_TOKEN");
+  if (!token || !d.event_name) return;
+  const hash = v => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v, Utilities.Charset.UTF_8)
+    .map(b => ("0" + (b & 255).toString(16)).slice(-2)).join("");
+  const u = { client_user_agent: d.ua || undefined, fbp: d.fbp || undefined, fbc: d.fbc || undefined };
+  const em = String(d.email || "").trim().toLowerCase();
+  const ph = intl(d.phone).replace(/\D/g, "");
+  const parts = String(d.name || "").trim().toLowerCase().split(/\s+/).filter(String);
+  if (em) u.em = [hash(em)];
+  if (ph) u.ph = [hash(ph)];
+  if (parts.length) u.fn = [hash(parts[0])];
+  if (parts.length > 1) u.ln = [hash(parts[parts.length - 1])];
+  const body = { data: [{ event_name: d.event_name, event_time: Math.floor(Date.now() / 1000), event_id: d.event_id,
+    action_source: "website", event_source_url: d.url, user_data: u, custom_data: d.custom_data || {} }] };
+  const test = props.getProperty("META_TEST_CODE");
+  if (test) body.test_event_code = test;
+  const res = UrlFetchApp.fetch("https://graph.facebook.com/v26.0/" + META_PIXEL_ID + "/events?access_token=" + encodeURIComponent(token),
+    { method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) console.log("CAPI " + res.getResponseCode() + ": " + res.getContentText());
 }
