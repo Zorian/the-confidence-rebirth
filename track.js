@@ -2,7 +2,7 @@
 // Nothing loads until the visitor taps "Accept" on the cookie note (UK/EU consent).
 const META_PIXEL_ID = "28770727929290023"; // Meta Events Manager > Data sources > Pixel ID
 const GA_ID = "G-78HBX3FRHW";       // Google Analytics 4 measurement ID, e.g. G-XXXXXXX
-const SHOW_COOKIE_NOTE = false;      // Cookie pop up switched off for now. Set to true to bring it back.
+const SHOW_COOKIE_NOTE = true;       // Cookie strip on. Set to false to hide it.
 (function(){
   const KEY = "tcr-consent";
   const get = () => { try { return localStorage.getItem(KEY); } catch(e) { return null; } };
@@ -54,6 +54,14 @@ const SHOW_COOKIE_NOTE = false;      // Cookie pop up switched off for now. Set 
   .tcr-slip button:focus-visible{outline:3px solid #FFDE17;outline-offset:2px}
   @keyframes tcrIn{from{opacity:0;transform:translateY(14px) rotate(-.6deg)}}
   @media (max-width:560px){.tcr-slip{left:10px;right:10px;bottom:10px;max-width:none}}
+  .tcr-slip.tcr-bar{left:16px;right:16px;bottom:16px;max-width:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 16px;
+    background:#212322;background-image:none;color:#F7F3EA;border-radius:12px;transform:none;animation:tcrUp .35s ease both}
+  .tcr-slip.tcr-bar:before{display:none}
+  .tcr-slip.tcr-bar p{margin:0;flex:1;min-width:180px}.tcr-slip.tcr-bar a{color:#F3E2A0}
+  .tcr-slip.tcr-bar button{flex:0 0 auto;min-height:40px;padding:0 18px;border-color:#F7F3EA;background:transparent;color:#F7F3EA}
+  .tcr-slip.tcr-bar button.yes{background:#F7F3EA;color:#212322}
+  @keyframes tcrUp{from{opacity:0;transform:translateY(14px)}}
+  @media (max-width:560px){.tcr-slip.tcr-bar{left:10px;right:10px;bottom:10px}}
   @media (prefers-reduced-motion:reduce){.tcr-slip{animation:none}}`;
   function slip(html){
     if (!document.getElementById('tcr-css')) { const s = document.createElement('style'); s.id = 'tcr-css'; s.textContent = css; document.head.appendChild(s); }
@@ -62,8 +70,9 @@ const SHOW_COOKIE_NOTE = false;      // Cookie pop up switched off for now. Set 
   function note(html, ms){ const d = slip('<p style="margin:0">' + html + '</p>'); d.style.cssText = 'top:16px;bottom:auto'; d.setAttribute('role', 'status'); setTimeout(() => d.remove(), ms); }
 
   function ask(){
-    const d = slip(`<p>Can we use cookies to see which posts and ads bring you here? It helps Dani reach more women like you. <a href="privacy.html">Privacy policy</a></p>
+    const d = slip(`<p>Cookies help Dani reach more women. <a href="privacy.html">Privacy</a></p>
       <div class="row"><button type="button" class="no">No thanks</button><button type="button" class="yes">Accept</button></div>`);
+    d.classList.add('tcr-bar');
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookie choice');
     d.querySelector('.yes').onclick = () => { set('yes'); d.remove(); load(); };
     d.querySelector('.no').onclick = () => { set('no'); queue.length = 0; d.remove(); };
